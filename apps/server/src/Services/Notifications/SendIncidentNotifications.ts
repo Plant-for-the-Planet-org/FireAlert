@@ -64,10 +64,9 @@ export class SendIncidentNotifications {
 
     const BATCH_SIZE = parseInt(env.NOTIFICATION_BATCH_SIZE || '10', 10);
     let successCount = 0;
-    let continueProcessing = true;
     let batchCount = 0;
 
-    while (continueProcessing) {
+    for (;;) {
       const notifications = await prisma.notification.findMany({
         where: {
           isSkipped: false,
@@ -85,7 +84,6 @@ export class SendIncidentNotifications {
       });
 
       if (notifications.length === 0) {
-        continueProcessing = false;
         break;
       }
 

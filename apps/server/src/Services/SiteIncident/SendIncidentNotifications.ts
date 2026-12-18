@@ -180,10 +180,9 @@ export async function sendIncidentNotifications(
   const BATCH_SIZE = parseInt(env.NOTIFICATION_BATCH_SIZE || '10', 10);
   const take = BATCH_SIZE;
   let successCount = 0;
-  let continueProcessing = true;
   let batchCount = 0;
 
-  while (continueProcessing) {
+  for (;;) {
     // Get notifications with SCHEDULED status
     const notifications = (await prisma.notification.findMany({
       where: {
@@ -211,7 +210,6 @@ export async function sendIncidentNotifications(
         `stage=NotificationSender channel=incident event=no_more_notifications`,
         'debug',
       );
-      continueProcessing = false;
       break;
     }
 
