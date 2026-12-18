@@ -9,6 +9,9 @@ import {withSentryConfig} from '@sentry/nextjs/config';
 const config = {
   reactStrictMode: true,
 
+  // Stop `next dev` from writing an AGENTS.md file into apps/server.
+  agentRules: false,
+
   typescript: {
     // !! WARN !!
     // Dangerously allow production builds to successfully complete even if
