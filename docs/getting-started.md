@@ -1,0 +1,69 @@
+---
+title: Getting Started
+description: Set up FireAlert on your machine and run the server, the app and these docs.
+order: 2
+---
+
+# Getting Started
+
+## What you need
+
+- Node.js 22 or newer
+- Yarn 1.22.x
+- PostgreSQL with the PostGIS extension
+
+## 1. Clone and install
+
+```bash
+git clone https://github.com/Plant-for-the-Planet-org/FireAlert
+cd FireAlert
+yarn install
+```
+
+## 2. Add your `.env`
+
+Copy `.env.sample` to `.env` in the repo root. Both apps read this one file.
+
+The two values you need to boot the server are the database URLs:
+
+```bash
+DATABASE_URL=postgresql://user:password@localhost:5432/firealert
+DATABASE_URL_NON_POOLING=postgresql://user:password@localhost:5432/firealert
+```
+
+`DATABASE_URL_NON_POOLING` must point at a port that does **not** pool connections (on Supabase, use port 5432). Prisma migrations fail otherwise.
+
+When you add a new server variable, also add it to the schema in `apps/server/src/env.mjs`. See [Operations](./operations.md#environment-variables) for the full list.
+
+## 3. Set up the database
+
+```bash
+yarn server db:deploy   # run all migrations
+yarn server db:reset    # wipe and re-create (local only)
+```
+
+The PostGIS triggers that build each site's detection area and pick its geo slice are in `scripts/postgis/create-postgis-triggers.sql`. Run it once on a new database.
+
+## 4. Run the apps
+
+```bash
+yarn dev                 # server on http://localhost:3000
+yarn nativeapp start     # Metro bundler
+yarn nativeapp ios       # or: yarn nativeapp android
+```
+
+For the native app setup (env vars, simulators, tests) see [Native App](./native-app.md).
+
+## 5. Read the docs locally
+
+The docs are part of the server. With `yarn dev` running, open [http://localhost:3000/docs](http://localhost:3000/docs). Edits to files in `docs/` show up on reload.
+
+## Useful scripts
+
+| Command | What it does |
+| :------ | :----------- |
+| `yarn server db:migrate` | Create a new migration from schema changes |
+| `yarn server db:generate` | Re-generate the Prisma client |
+| `yarn server db:studio` | Open Prisma Studio |
+| `yarn server lint` | Lint the server |
+| `yarn nativeapp test` | Run the native app Jest tests |

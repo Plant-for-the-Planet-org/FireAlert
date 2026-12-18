@@ -2538,6 +2538,193 @@
     "@types/geojson" "^7946.0.16"
     pbf "^5.2.1"
 
+"@mermaid-js/core@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/core/-/core-13.0.0.tgz#e3086386f70053c64afb651d7d7ddc60ec068037"
+  integrity sha512-JRZ3X1hfxN/WOmtM+7eAAFoqOmnPWjti4i6O7csP7YVSVtwETZFMHdtj7uZ+sP1AqbOElO9cPCCPMdF6NZmjmQ==
+
+"@mermaid-js/diagram-agentflow@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-agentflow/-/diagram-agentflow-13.0.0.tgz#4696051472124fc44bfd4e58fe3d2d24d928586b"
+  integrity sha512-VG1/bHnw57sURbtGDiVBk7jRIGSLa+rqNQ+xzG5rVt2nO7ZtSDkMvBnayiM+majelac64myn5vACA0XuFqKaBQ==
+
+"@mermaid-js/diagram-architecture@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-architecture/-/diagram-architecture-13.0.0.tgz#279f402d3fe06c80b84ab67e582dd9095a552379"
+  integrity sha512-VPQFovSW4MgiHcidN6uhEWONB4Ktsvn459R1CJMqJWRLM+FQr+d+7OvRgIcPShMOfHAJkyIrw608mHcbs1qxWQ==
+
+"@mermaid-js/diagram-block@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-block/-/diagram-block-13.0.0.tgz#68359184ba632ab85b38fc140df4277e84ce81a5"
+  integrity sha512-8982stb8Ibd4x4Vdj/31pqqYzfDMSuZu+hAkvMKEEXklnnpjByE1xHXDt3fGP3TiBgLj/DI9EWHslcBZlOPqmQ==
+
+"@mermaid-js/diagram-c4@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-c4/-/diagram-c4-13.0.0.tgz#412d009338bd1c41f231623b3cf419892cd3d105"
+  integrity sha512-2ArjNS08pQ7qO1pKZY0gRZz18BWDOHfeb8gDAZr5pJdG0PUJVhrx0n5db7n3vCLSfXV+phz+xN4ifdcT4gvt9Q==
+
+"@mermaid-js/diagram-class@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-class/-/diagram-class-13.0.0.tgz#2a0cc1e9d555343f73addcb504d55b1de1b20e95"
+  integrity sha512-69senhdGf7ReXIsk4Bg0lwmUOn/RhJvAUbe65zWPGJR5O6AtEXxNpzKDMjoSUBLnBZonyNmaNqKX3lhqYjPPdg==
+
+"@mermaid-js/diagram-cynefin@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-cynefin/-/diagram-cynefin-13.0.0.tgz#f1e27909fe6c2bb5fb082a4cc221991140ec1d43"
+  integrity sha512-/jkXjEbpFX+Om2Tk8Jd33RA807+D4KQiTctcPzuoxySWWO126u/Qhi0eZnJLCCqD8C1r+mjEZrnSBG9zgRmeOg==
+
+"@mermaid-js/diagram-er@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-er/-/diagram-er-13.0.0.tgz#829147f879f609b47d584483c3419e59ab1f479b"
+  integrity sha512-4nQNNNWExbCz21m/kZedF1HFGoVDDJplagk4bX7WEDbcaClT04fiLoS4FbZabluv14dfdcmNoNE/dsSs/aMBLA==
+
+"@mermaid-js/diagram-eventmodeling@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-eventmodeling/-/diagram-eventmodeling-13.0.0.tgz#fdfbe8bb211a956c3f82067d6413072b84e6d498"
+  integrity sha512-cnh48se4SUUuhbV1m6lNo5p2TQRftc18lkA9S/SYZ0pxjzJasg9YwgIpE9/5vz0v7lgGSx1oc5hfZ1s/PXLICg==
+
+"@mermaid-js/diagram-flowchart@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-flowchart/-/diagram-flowchart-13.0.0.tgz#e4c2082ffd8e633f1918b7e51e13d5f6148cd830"
+  integrity sha512-w9WS/LHDkrxhhnjBHGH7uXi5yt6xu1KYg00HqC6O67mJxYKLmkI1Fc6z2eScwRQ4Sbx3BC0aYy9X8UzdSkjA2w==
+
+"@mermaid-js/diagram-gantt@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-gantt/-/diagram-gantt-13.0.0.tgz#8bf4bd7b5e27568904d5548b7619e1c41c23ccab"
+  integrity sha512-1uRFgbc6Abu6dMt4B+BYI8sDFWq07oiAW5U7HWWXkLFyxsyx2CPGv8Zwjk0C005q7uhopZAhZ5zRZq+ExPxaIw==
+
+"@mermaid-js/diagram-gitgraph@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-gitgraph/-/diagram-gitgraph-13.0.0.tgz#03479e7acba82dba6ffe69dd848e3eafd317edba"
+  integrity sha512-S44+v3HktyJaQo3zU1etT3cpoRNtVL3a4n9NrnxfR8nfwJbHGAGDBqkhmhbkzoXE67yaKBoxNV1vnITRHNygBA==
+
+"@mermaid-js/diagram-info@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-info/-/diagram-info-13.0.0.tgz#7850b93bc4aacb726a550a077f0761eaf077a753"
+  integrity sha512-QR67gGExsvj51M4pvo1Sk3hUxIqBPhvKZsP0IF/GP3uHV7raCd/VjAiXO4/GerCG6aIsYVcJ4bAw4DesvYSfrg==
+
+"@mermaid-js/diagram-ishikawa@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-ishikawa/-/diagram-ishikawa-13.0.0.tgz#1333c68e1b0cec2df2a16f5251ecccc34ac0e56f"
+  integrity sha512-vbwi0YLhxnrIXPoSh02OtTW4QXWbIgfAO1iipZjo9UmRgNHsSbZtu4tgbiC92accxDHGCFcc1HaxTaEiFO6ToQ==
+
+"@mermaid-js/diagram-journey@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-journey/-/diagram-journey-13.0.0.tgz#8b00c4a81800622b723a55d461f07210af530d40"
+  integrity sha512-8nVCp5KQOnLeymdZX6spnVrYTqJm4rzHu2HuE4lyUTVelHgUa7fEfjpqjM5uRkJRuO30E86/aajOqyhc+GfJXA==
+
+"@mermaid-js/diagram-json@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-json/-/diagram-json-13.0.0.tgz#56e66e47384a99705471daa61b7fef60e487b09b"
+  integrity sha512-+J/08H4UMDO/a4qNVfCepXCdl6dxHQ6ldV0wy8lXLcWHCa/9C/ulVUDQFGDi8Y3bLeXPfG9HwJqYO257Imi8OQ==
+
+"@mermaid-js/diagram-kanban@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-kanban/-/diagram-kanban-13.0.0.tgz#01fdbe8fcaf53d3d4a6e6d1432a0ea03c00cafbd"
+  integrity sha512-F3xNKOYjjhYDxctTyZf+ZxIeCUZmj8MJLKTVXYToYQq88pn5dR2wkNSu9Ac5cjRpx2y+8ZoWVowsNKhZ2Jdqtw==
+
+"@mermaid-js/diagram-mindmap@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-mindmap/-/diagram-mindmap-13.0.0.tgz#89c3bfa106f90f8dffe06e3904182b2203290c00"
+  integrity sha512-+MJvxCAohHaWkibKMX8HlGOKQeEFC+W+PNt9kZMpBDgTdViKsWDca7UW+DcayMKzMDl3BA24H7h+d9N6mjXXig==
+
+"@mermaid-js/diagram-packet@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-packet/-/diagram-packet-13.0.0.tgz#6a040c2f39979498cd6d627fbeab6049af7afac1"
+  integrity sha512-4L869lldKV6UGv60Thte7qa0iTdQbWAAq5C3kZ6uAY9ulld+uls1mTrgwsQ/Hpw5V9FqT1ZahXpDcOvys3Jnyw==
+
+"@mermaid-js/diagram-pie@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-pie/-/diagram-pie-13.0.0.tgz#f01fab547d4bdc9d1f55e6480441ecb2c3558c2d"
+  integrity sha512-K8uqH00Mkz/yCyiYNxjiLQmsA+icwaCdo9RJ1x2kUpQ6+ukrSaAkA6kVinIOp22nY+HZt9w46imiHFloPZZRgA==
+
+"@mermaid-js/diagram-quadrant@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-quadrant/-/diagram-quadrant-13.0.0.tgz#1651e788a70f78d4fde333634edae8e05f2e5153"
+  integrity sha512-ps7atUgZWlcdkd/SLEDnnlF9SE/FhZx8jbvI2cWgR5MhQaUI4YE0uWvO+Cm0jiRHtHlraKXmWs3lP8Q+2wfB6A==
+
+"@mermaid-js/diagram-radar@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-radar/-/diagram-radar-13.0.0.tgz#4ad3c0cd0cb73186c2e3ce8b6c7540b98c76bf32"
+  integrity sha512-v83gOEn7wv7Z2vDtsDUNqQcqwTr9TSJ7bXk0IyfUeLm1exD5f+rrHn5sZpDzQA6hh+QoMGaGTc6a8C5xveYHlw==
+
+"@mermaid-js/diagram-railroad@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-railroad/-/diagram-railroad-13.0.0.tgz#d417ede6075d3e05a3a620d8fc9fdda2036a037f"
+  integrity sha512-we2/EMdi/Ao+ov5dAwDnegiM118wfZYcNsX3Q+Rld70Zdimmn1xeB+axc/Uh8ayXXHNA5RjncEa8SYLlgQ4xMw==
+
+"@mermaid-js/diagram-requirement@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-requirement/-/diagram-requirement-13.0.0.tgz#256487a8e8d45f56bf187f86741d3cf580f79e99"
+  integrity sha512-RcxYUR+dGNsHse0LPlsM0GTYaBFblx7H5joUyXPUVfnPZiGpFqnKjDUtYR9SLS+wh6omMyVQ1D6Frmkoq/EnAA==
+
+"@mermaid-js/diagram-sankey@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-sankey/-/diagram-sankey-13.0.0.tgz#07a6d166199753e052a4d674c4073ce0d35e81d3"
+  integrity sha512-6EKDLzq0PS1g1p83hFP1qsj6cJcfDjBt9/8oCKd39EILRYjU4ds0pFe3+9R6ATOihHWcicuT5XaVbb+lI0rXQQ==
+
+"@mermaid-js/diagram-sequence@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-sequence/-/diagram-sequence-13.0.0.tgz#90a3edeb72175ed81c95daba83e5faab9e282c7e"
+  integrity sha512-M+GgSP2efDB7lbpQ16//KxcPsq8JgTkVyxLd7vF1yeKP/nzhyyvHOsL8ABNqe0lXCfPtR+pA5dNPoFcTUhM34A==
+
+"@mermaid-js/diagram-state@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-state/-/diagram-state-13.0.0.tgz#adb2891b7d344393224c454cc5d03ab3351d1fd6"
+  integrity sha512-1JFEZv13FoWX8jjaD/bSvYpAsjFHMM3NwxHMMX0PqPEePjJw04Te8J3xSnUsUwaeZrNKuS/S31rnG+0wLOHnGw==
+
+"@mermaid-js/diagram-timeline@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-timeline/-/diagram-timeline-13.0.0.tgz#b351f8b57b33c7e6de60cf59035f75f6b6c3b0c3"
+  integrity sha512-ie8SauXukA33QkOn1ZIm0/D42quyz9QxDnrjcALFBWsD8os+G8N+GPRfOSWrR123V+cj+h75eF4GDsc0OVOoug==
+
+"@mermaid-js/diagram-treemap@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-treemap/-/diagram-treemap-13.0.0.tgz#c5db7009f3c747c9060cb8c0c0f7fb2b1046ccce"
+  integrity sha512-sBQfJI62PLm0ch2BOToOtD01BkhZmsJ4ONU2SVaaWUvdOcKQWxNjH0B46s+WElpFPsX/6HJpbyOhbQEHqFgfKQ==
+
+"@mermaid-js/diagram-treeview@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-treeview/-/diagram-treeview-13.0.0.tgz#235b70f87a716bd06d98f096cdc5912dec462ede"
+  integrity sha512-eAPU1msYZA7xY8yETt2L6Yr2SmvPzl4a/Z5St5EXl0PeZL8zLugfeJqs79KABJgG+ckxgA8/jFb5pOUyOm97Kw==
+
+"@mermaid-js/diagram-usecase@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-usecase/-/diagram-usecase-13.0.0.tgz#22e223c406a378e1db3243ac7099dc4628df5cfc"
+  integrity sha512-zNvVG8Mde/ju19umDJfk/RnkpcZO6kFjiVhXL+rUGnS3fSS0urm0mbFMt62PhxBXft3C9J/EHZvkTj74prmJ9g==
+
+"@mermaid-js/diagram-venn@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-venn/-/diagram-venn-13.0.0.tgz#c01b6a967f28aefd7e86942f0a81f51b70f4d52c"
+  integrity sha512-cCjSjacDeYAnuODI7XBsevICwUzrfnjM4SzJ8EHIT5MJNMoFan4YiXfMgKVjbTVrwZ9Ydld4Tqg3zwb77Z8dEw==
+
+"@mermaid-js/diagram-wardley@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-wardley/-/diagram-wardley-13.0.0.tgz#959f2bec6d29d23e3d9f77d2529be62f5f24bc0f"
+  integrity sha512-oSykiiPJY12mxHzbge7KhW50ca+DDqEucRNJBSLLd6E3R5zlCwR0Aou7x7KUupxMi0vto0Tw3vyoUq5rr91Eww==
+
+"@mermaid-js/diagram-xychart@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-xychart/-/diagram-xychart-13.0.0.tgz#caee0ab92afbd57d0de766a3c4505323e561ca58"
+  integrity sha512-VkPxejTHsdFgZhtLg5rG9Oj4tWUtlBeBe1AN+vVYp9SbpEytLOqyje//BYQvUTejA/AEEDElctpWjN3Bw0SVpw==
+
+"@mermaid-js/diagram-zenuml@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/diagram-zenuml/-/diagram-zenuml-13.0.0.tgz#4fc45118fe538d768a17bb1b5c3bac15181f9422"
+  integrity sha512-0IxyAIHM9t1TWwAvrkkSeh1w5YJ092sC4TvZRyHOJ9y3EisppanOUe+w96gr4FquUCyAXLFQ1ZTQmz8hTkkjnA==
+
+"@mermaid-js/mermaid-base@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/mermaid-base/-/mermaid-base-13.0.0.tgz#cc6e44fb0dc88c932de85041a3d88ac568de3ef7"
+  integrity sha512-PwJMOTxGztNyocJeGWtWVtny3xnPdWjFK74q+LKk8zOWjjD0n10R00TStRT2AM+Bb9bieRM6axzNrioW/1Yi8A==
+  dependencies:
+    "@mermaid-js/core" "13.0.0"
+
+"@mermaid-js/shared@13.0.0":
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/@mermaid-js/shared/-/shared-13.0.0.tgz#3e5e171d71aa13d02f211a6c98c7f790af8db9a8"
+  integrity sha512-6joIC1KFJ4v2GaAFG72ypXk5Ja5oH/HwN51gY7H28+gCb7ZRg91Z7cPDrW0e8QTSsOjXIEMkzDw4vtg1mNm8CQ==
+
 "@msgpack/msgpack@^2.5.1":
   version "2.8.0"
   resolved "https://registry.npmjs.org/@msgpack/msgpack/-/msgpack-2.8.0.tgz"
@@ -6714,14 +6901,9 @@ camelcase@^6.2.0:
   resolved "https://registry.npmjs.org/camelcase/-/camelcase-6.3.0.tgz"
   integrity sha512-Gmy6FhYlCY7uOElZUSbxo2UCDH8owEk996gkbrpsgGtrJLM3J7jGxl9Ic7Qwwj4ivOE5AWZWRMecDdF7hqGjFA==
 
-caniuse-lite@^1.0.30001579, caniuse-lite@^1.0.30001754, caniuse-lite@^1.0.30001759, caniuse-lite@^1.0.30001760:
+caniuse-lite@^1.0.30001579, caniuse-lite@^1.0.30001760, caniuse-lite@^1.0.30001826:
   version "1.0.30001835"
   resolved "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001835.tgz"
-  integrity sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==
-
-caniuse-lite@^1.0.30001826:
-  version "1.0.30001835"
-  resolved "https://registry.yarnpkg.com/caniuse-lite/-/caniuse-lite-1.0.30001835.tgz#531bb9317d0e57b67c7eb6c8a2b433a63f8f1801"
   integrity sha512-IG9v1v4TDMba/t3JZ1D1z1N+t2WIkFg3OnHbYwKR0tgbFbDK86BjYKUF1tPV4AzSESzvrSEDCPHvNs6oL5oyww==
 
 chalk@^4.0.0, chalk@^4.1.0, chalk@^4.1.2:
@@ -8787,6 +8969,16 @@ graphemer@^1.4.0:
   resolved "https://registry.npmjs.org/graphemer/-/graphemer-1.4.0.tgz"
   integrity sha512-EtKwoO6kxCL9WO5xipiHTZlSzBm7WLT627TqC/uVRd0HKmq8NXyebnNYxDoBi7wt8eTWrUrKXCOVaFq9x1kgag==
 
+gray-matter@^4.0.3:
+  version "4.0.3"
+  resolved "https://registry.yarnpkg.com/gray-matter/-/gray-matter-4.0.3.tgz#e893c064825de73ea1f5f7d88c7a9f7274288798"
+  integrity sha512-5v6yZd4JK3eMI3FqqCouswVqwugaA9r4dNZB1wwcmrD02QkV5H0y7XBQW8QwQqEaZY1pM9aqORSORhJRdNK44Q==
+  dependencies:
+    js-yaml "^3.13.1"
+    kind-of "^6.0.2"
+    section-matter "^1.0.0"
+    strip-bom-string "^1.0.0"
+
 grid-index@^1.1.0:
   version "1.1.0"
   resolved "https://registry.npmjs.org/grid-index/-/grid-index-1.1.0.tgz"
@@ -10019,6 +10211,11 @@ keyv@^4.5.3:
   dependencies:
     json-buffer "3.0.1"
 
+kind-of@^6.0.0, kind-of@^6.0.2:
+  version "6.0.3"
+  resolved "https://registry.yarnpkg.com/kind-of/-/kind-of-6.0.3.tgz#07c05034a6c349fa06e24fa35aa76db4580ce4dd"
+  integrity sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==
+
 kleur@^3.0.3:
   version "3.0.3"
   resolved "https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz"
@@ -10342,6 +10539,11 @@ maplibre-gl@^5.24.1:
     quickselect "^3.0.0"
     tinyqueue "^3.0.0"
 
+marked@^18.4.2:
+  version "18.4.2"
+  resolved "https://registry.yarnpkg.com/marked/-/marked-18.4.2.tgz#ba1522a70188a1dd59123e43b336da492ffbc64b"
+  integrity sha512-EHujIgGWudiac7qfNcbxZNaxyQej0dGsZhcxGzbnO4HeqaAntrvOnVE5RGrDRMMLjnmooblSINei/xD05Ma0wQ==
+
 marky@^1.2.2:
   version "1.3.0"
   resolved "https://registry.npmjs.org/marky/-/marky-1.3.0.tgz"
@@ -10378,6 +10580,49 @@ merge2@^1.3.0, merge2@^1.4.1:
   version "1.4.1"
   resolved "https://registry.npmjs.org/merge2/-/merge2-1.4.1.tgz"
   integrity sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==
+
+mermaid@^13.0.0:
+  version "13.0.0"
+  resolved "https://registry.yarnpkg.com/mermaid/-/mermaid-13.0.0.tgz#196c2ac3a29a977d7751e90b69e96e0421119088"
+  integrity sha512-0Uk8PJOpT+swi1Pl+tuja0rpeBFNpC8KXNQwFqyBvggxR3ywmM6fA4JJDSJCTjFvPHSjlly7dsuedjHZR4GGIQ==
+  dependencies:
+    "@mermaid-js/core" "13.0.0"
+    "@mermaid-js/diagram-agentflow" "13.0.0"
+    "@mermaid-js/diagram-architecture" "13.0.0"
+    "@mermaid-js/diagram-block" "13.0.0"
+    "@mermaid-js/diagram-c4" "13.0.0"
+    "@mermaid-js/diagram-class" "13.0.0"
+    "@mermaid-js/diagram-cynefin" "13.0.0"
+    "@mermaid-js/diagram-er" "13.0.0"
+    "@mermaid-js/diagram-eventmodeling" "13.0.0"
+    "@mermaid-js/diagram-flowchart" "13.0.0"
+    "@mermaid-js/diagram-gantt" "13.0.0"
+    "@mermaid-js/diagram-gitgraph" "13.0.0"
+    "@mermaid-js/diagram-info" "13.0.0"
+    "@mermaid-js/diagram-ishikawa" "13.0.0"
+    "@mermaid-js/diagram-journey" "13.0.0"
+    "@mermaid-js/diagram-json" "13.0.0"
+    "@mermaid-js/diagram-kanban" "13.0.0"
+    "@mermaid-js/diagram-mindmap" "13.0.0"
+    "@mermaid-js/diagram-packet" "13.0.0"
+    "@mermaid-js/diagram-pie" "13.0.0"
+    "@mermaid-js/diagram-quadrant" "13.0.0"
+    "@mermaid-js/diagram-radar" "13.0.0"
+    "@mermaid-js/diagram-railroad" "13.0.0"
+    "@mermaid-js/diagram-requirement" "13.0.0"
+    "@mermaid-js/diagram-sankey" "13.0.0"
+    "@mermaid-js/diagram-sequence" "13.0.0"
+    "@mermaid-js/diagram-state" "13.0.0"
+    "@mermaid-js/diagram-timeline" "13.0.0"
+    "@mermaid-js/diagram-treemap" "13.0.0"
+    "@mermaid-js/diagram-treeview" "13.0.0"
+    "@mermaid-js/diagram-usecase" "13.0.0"
+    "@mermaid-js/diagram-venn" "13.0.0"
+    "@mermaid-js/diagram-wardley" "13.0.0"
+    "@mermaid-js/diagram-xychart" "13.0.0"
+    "@mermaid-js/diagram-zenuml" "13.0.0"
+    "@mermaid-js/mermaid-base" "13.0.0"
+    "@mermaid-js/shared" "13.0.0"
 
 metro-babel-transformer@0.83.3:
   version "0.83.3"
@@ -10718,7 +10963,7 @@ mz@^2.7.0:
     object-assign "^4.0.1"
     thenify-all "^1.0.0"
 
-nanoid@^3.3.1, nanoid@^3.3.11, nanoid@^3.3.12, nanoid@^3.3.16:
+nanoid@^3.3.1, nanoid@^3.3.11, nanoid@^3.3.16, nanoid@^3.3.20:
   version "3.3.20"
   resolved "https://registry.yarnpkg.com/nanoid/-/nanoid-3.3.20.tgz#dfd4444d85aa10111ef66ba85ed72e08ba0855d8"
   integrity sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==
@@ -12246,6 +12491,14 @@ scmp@^2.1.0:
   resolved "https://registry.npmjs.org/scmp/-/scmp-2.1.0.tgz"
   integrity sha512-o/mRQGk9Rcer/jEEw/yw4mwo3EU/NvYvp577/Btqrym9Qy5/MdWGBqipbALgd2lrdWTJ5/gqDusxfnQBxOxT2Q==
 
+section-matter@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/section-matter/-/section-matter-1.0.0.tgz#e9041953506780ec01d59f292a19c7b850b84167"
+  integrity sha512-vfD3pmTzGpufjScBh50YHKzEu2lxBWhVEHsNGoEXmCmn2hKGfeNLYMzCJpe8cD7gqX7TJluOVpBkAequ6dgMmA==
+  dependencies:
+    extend-shallow "^2.0.1"
+    kind-of "^6.0.0"
+
 semver@^6.3.0, semver@^6.3.1:
   version "6.3.2"
   resolved "https://registry.yarnpkg.com/semver/-/semver-6.3.2.tgz#f50413fbe5a686c6379385b2e8789b61c124a3c7"
@@ -12833,6 +13086,11 @@ strip-ansi@^7.0.1:
   integrity sha512-gmBGslpoQJtgnMAvOVqGZpEz9dyoKTCzy2nfz/n8aIFhN/jCE/rCmcxabB6jOOHV+0WNnylOxaxBQPSvcWklhA==
   dependencies:
     ansi-regex "^6.0.1"
+
+strip-bom-string@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/strip-bom-string/-/strip-bom-string-1.0.0.tgz#e5211e9224369fbb81d633a2f00044dc8cedad92"
+  integrity sha512-uCC2VHvQRYu+lMh4My/sFNmF2klFymLX1wHJeXnbEJERpV/ZsVuonzerjfrGpIGF7LBVa1O7i9kjiWvJiFck8g==
 
 strip-bom@^3.0.0:
   version "3.0.0"
