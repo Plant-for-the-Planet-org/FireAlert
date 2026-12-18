@@ -19,9 +19,9 @@ export default createNextApiHandler({
 
     if (error.cause instanceof ZodError) {
       // Returning only the first Zod error message to the client
-      const parsedError = JSON.parse(error.message) as Array<{message: string}>;
-      if (parsedError[0]) {
-        error.message = parsedError[0].message;
+      const firstIssue = error.cause.issues[0];
+      if (firstIssue) {
+        error.message = firstIssue.message;
       }
     }
 
