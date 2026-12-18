@@ -9,7 +9,7 @@ import {logger, escapeLogfmt} from '../../server/logger';
 import NotifierRegistry from '../Notifier/NotifierRegistry';
 import {NOTIFICATION_METHOD} from '../Notifier/methodConstants';
 import {unsubscribeService} from '../AlertMethod/UnsubscribeService';
-import type {Notification, SiteAlert, Site} from '@prisma/client';
+import type {Notification, SiteAlert, Site} from '@/generated/prisma/client';
 
 type SiteAlertWithSite = SiteAlert & {
   site: Site;
@@ -42,9 +42,8 @@ const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
   const BATCH_SIZE = parseInt(env.NOTIFICATION_BATCH_SIZE || '10', 10);
   const take = BATCH_SIZE;
   let successCount = 0;
-  let continueProcessing = true;
   let batchCount = 0;
-  while (continueProcessing) {
+  for (;;) {
     const notifications = await prisma.notification.findMany({
       where: {
         isSkipped: false,
@@ -125,7 +124,6 @@ const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
         `stage=NotificationSender channel=alert event=no_more_notifications`,
         'debug',
       );
-      continueProcessing = false;
       break;
     }
 

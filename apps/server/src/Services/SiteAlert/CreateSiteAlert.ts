@@ -1,4 +1,4 @@
-import {Prisma} from '@prisma/client';
+import {Prisma} from '@/generated/prisma/client';
 import {prisma} from '../../server/db';
 import {logger} from '../../../src/server/logger';
 import {type GeoEventProviderClientId} from '../../Interfaces/GeoEventProvider';
@@ -18,7 +18,7 @@ const createSiteAlerts = async (
   slice: string,
 ): Promise<number> => {
   let totalSiteAlertsCreatedCount = 0;
-  let geoEventBatch: number = 1000;
+  let geoEventBatch: number;
   let moreToProcess = true;
   // Automatically process any unprocessed geoEvents older than 24 hours ago.
   await prisma.$executeRaw`
