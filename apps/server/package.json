@@ -41,7 +41,7 @@
     "jose": "^6.1.2",
     "libphonenumber-js": "^1.10.56",
     "mapbox-gl": "1.13",
-    "maplibre-gl": "^3.1.0",
+    "maplibre-gl": "^5.24.1",
     "moment": "^2.31.0",
     "next": "^16.4.5",
     "nodemailer": "^10.1.4",
