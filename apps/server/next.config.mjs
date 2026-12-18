@@ -1,4 +1,4 @@
-import {withSentryConfig} from '@sentry/nextjs';
+import {withSentryConfig} from '@sentry/nextjs/config';
 /**
  * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation.
  * This is especially useful for Docker builds.
@@ -8,12 +8,6 @@ import {withSentryConfig} from '@sentry/nextjs';
 /** @type {import("next").NextConfig} */
 const config = {
   reactStrictMode: true,
-
-  eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
-  },
 
   typescript: {
     // !! WARN !!
@@ -73,12 +67,15 @@ export default withSentryConfig(config, {
   // Routes browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers (increases server load)
   tunnelRoute: '/monitoring',
 
-  // Automatically tree-shake Sentry logger statements to reduce bundle size
-  disableLogger: true,
-
-  // Automatically instrument Next.js data fetching methods and API routes
-  autoInstrumentServerFunctions: true,
-  autoInstrumentMiddleware: true,
+  webpack: {
+    // Automatically instrument Next.js data fetching methods and API routes
+    autoInstrumentServerFunctions: true,
+    autoInstrumentMiddleware: true,
+    // Automatically tree-shake Sentry logger statements to reduce bundle size
+    treeshake: {
+      removeDebugLogging: true,
+    },
+  },
 
   // Source map configuration
   sourcemaps: {

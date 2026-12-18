@@ -8,7 +8,7 @@
   "scripts": {
     "build": "yarn db:deploy && dotenv -e ../../.env next build",
     "dev": "dotenv -e ../../.env next dev",
-    "lint": "dotenv -e ../../.env next lint",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
     "start": "dotenv -e ../../.env next start",
     "heroku-start": "next start -p $PORT",
     "db:migrate": "dotenv -e ../../.env npx prisma migrate dev",
