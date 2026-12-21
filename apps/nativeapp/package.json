@@ -10,7 +10,8 @@
     "start": "react-native start --reset-cache",
     "clean": "react-native clean",
     "test": "jest",
-    "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative"
+    "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
+    "postinstall": "node scripts/patch-rnmapbox.js"
   },
   "dependencies": {
     "@babel/runtime": "^7.28.0",
