@@ -18,7 +18,7 @@ import {
   getMessaging,
   onMessage,
   onNotificationOpenedApp,
-  type FirebaseMessagingTypes,
+  type RemoteMessage,
 } from '@react-native-firebase/messaging';
 
 import {useAppSelector} from '../hooks/redux/reduxHooks';
@@ -62,7 +62,7 @@ const toOpenPayload = (
 });
 
 const remoteMessagePayload = (
-  message: FirebaseMessagingTypes.RemoteMessage,
+  message: RemoteMessage,
 ): NotificationOpenPayload =>
   toOpenPayload(message.data as Record<string, unknown> | undefined);
 

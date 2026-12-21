@@ -10,15 +10,13 @@ prepare_react_native_project!
 
 $RNMapboxMapsImpl = 'mapbox'
 
-# React Native Firebase with static frameworks (see use_frameworks! below)
-$RNFirebaseAsStaticFramework = true
-
 linkage = ENV['USE_FRAMEWORKS']
 if linkage
   use_frameworks! :linkage => linkage.to_sym
 else
-  # Static linkage required for Reanimated 3.x C++ modules
-  use_frameworks! :linkage => :static
+  # React Native Firebase 27 pulls Firebase through Swift Package Manager,
+  # which needs dynamic linkage (static linkage gives duplicate symbols).
+  use_frameworks! :linkage => :dynamic
 end
 
 target 'FireAlert' do
