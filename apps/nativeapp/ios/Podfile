@@ -8,8 +8,6 @@ require_relative '../../../node_modules/@react-native-community/cli-platform-ios
 
 platform :ios, '15.1'
 
-ENV['RCT_NEW_ARCH_ENABLED'] = '0'
-
 prepare_react_native_project!
 
 $RNMapboxMapsImpl = 'mapbox'

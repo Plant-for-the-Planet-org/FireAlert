@@ -21,7 +21,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import RNFS from 'react-native-fs';
+import * as RNFS from '@dr.pogodin/react-native-fs';
 import Toast, {useToast} from 'react-native-toast-notifications';
 import {DOMParser} from 'xmldom';
 

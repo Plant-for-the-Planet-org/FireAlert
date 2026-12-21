@@ -12,7 +12,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import notifee, {EventType} from '@notifee/react-native';
+import notifee, {EventType} from 'react-native-notify-kit';
 import {
   getInitialNotification,
   getMessaging,
