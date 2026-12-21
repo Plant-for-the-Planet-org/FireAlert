@@ -24,9 +24,20 @@ const server = z.object({
   DATABASE_URL_NON_POOLING: z.string().url(),
   NODE_ENV: z.enum(['development', 'test', 'production']),
 
-  NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
-  NEXT_PUBLIC_AUTH0_ISSUER: z.string(),
-  NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
+  // Auth0 (server-only: no NEXT_PUBLIC_ prefix, never sent to the browser).
+  AUTH0_DOMAIN: z.string(),
+  AUTH0_ISSUER: z.string(),
+  // Auth0 web application, also used for the admin dashboard login.
+  AUTH0_WEB_CLIENT_ID: z.string(),
+  // If the secret or session secret is missing, /admin returns 404.
+  AUTH0_WEB_CLIENT_SECRET: z.string().optional(),
+  // Encrypts the admin session cookie. openssl rand -hex 32
+  // Not length-checked here on purpose: a short old NEXTAUTH_SECRET must not
+  // stop the whole app. The dashboard turns itself off instead (see
+  // src/server/admin/config.ts).
+  AUTH0_SESSION_SECRET: z.string().optional(),
+  // Public base URL of this app. Inferred from the request when not set.
+  APP_BASE_URL: z.string().optional(),
   // OneSignal configuration for push notifications. If not provided, push notifications will be disabled.
   ONESIGNAL_APP_ID: z.string().optional(),
   ONESIGNAL_REST_API_KEY: z.string().optional(),
@@ -165,9 +176,16 @@ const processEnv = {
     : process.env.DATABASE_URL,
   // DATABASE_PRISMA_URL is set by VERCEL POSTGRES and had pooling built in.
   NODE_ENV: process.env.NODE_ENV,
-  NEXT_PUBLIC_AUTH0_CLIENT_ID: process.env.NEXT_AUTH0_CLIENT_ID,
-  NEXT_PUBLIC_AUTH0_ISSUER: process.env.AUTH0_ISSUER,
-  NEXT_PUBLIC_AUTH0_DOMAIN: process.env.AUTH0_DOMAIN,
+  // Old NextAuth-era names are kept as a fallback. See src/server/admin/config.ts.
+  AUTH0_DOMAIN: process.env.AUTH0_DOMAIN,
+  AUTH0_ISSUER: process.env.AUTH0_ISSUER,
+  AUTH0_WEB_CLIENT_ID:
+    process.env.AUTH0_WEB_CLIENT_ID || process.env.NEXT_AUTH0_CLIENT_ID,
+  AUTH0_WEB_CLIENT_SECRET:
+    process.env.AUTH0_WEB_CLIENT_SECRET || process.env.NEXT_AUTH0_CLIENT_SECRET,
+  AUTH0_SESSION_SECRET:
+    process.env.AUTH0_SESSION_SECRET || process.env.NEXTAUTH_SECRET,
+  APP_BASE_URL: process.env.APP_BASE_URL || process.env.NEXTAUTH_URL,
   ONESIGNAL_APP_ID: process.env.ONESIGNAL_APP_ID,
   ONESIGNAL_REST_API_KEY: process.env.ONESIGNAL_REST_API_KEY,
   FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,

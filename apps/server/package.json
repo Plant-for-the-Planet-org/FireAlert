@@ -21,6 +21,7 @@
     "postinstall": "yarn db:generate"
   },
   "dependencies": {
+    "@auth0/nextjs-auth0": "^4.35.0",
     "@google/earthengine": "^0.1.396",
     "@logtail/node": "^0.5.13",
     "@photostructure/tz-lookup": "^11.8.0",
@@ -33,6 +34,8 @@
     "@trpc/react-query": "^10.45.4",
     "@trpc/server": "^10.45.4",
     "@turf/turf": "^7.5.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "csv-parse": "^7.0.3",
     "firebase-admin": "^14.7.0",
     "geo-tz": "^8.1.11",
@@ -41,6 +44,7 @@
     "i18n-iso-countries": "^7.14.0",
     "jose": "^6.3.1",
     "libphonenumber-js": "^1.13.19",
+    "lucide-react": "^1.94.0",
     "maplibre-gl": "^5.24.2",
     "marked": "^18.4.2",
     "mermaid": "^13.0.0",

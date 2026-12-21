@@ -11,12 +11,12 @@ import { env } from '../../../src/env.mjs';
  */
  export const checkTokenIsValid = async (token: string) => {
   const jwks = createRemoteJWKSet(
-    new URL(`${env.NEXT_PUBLIC_AUTH0_DOMAIN}/.well-known/jwks.json`)
+    new URL(`${env.AUTH0_DOMAIN}/.well-known/jwks.json`)
   );
 
   try {
     const { payload } = await jwtVerify(token, jwks, {
-      issuer: `${env.NEXT_PUBLIC_AUTH0_DOMAIN}/`,
+      issuer: `${env.AUTH0_DOMAIN}/`,
       algorithms: ['RS256'],
     });
 
