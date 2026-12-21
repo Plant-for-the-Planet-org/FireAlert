@@ -1,10 +1,22 @@
-import type {User} from '@prisma/client';
+import {Role, type User} from '@prisma/client';
 import type {GetServerSidePropsContext, Redirect} from 'next';
 import {prisma} from '../db';
 import {getAdminAuth0} from './auth0';
-import {ADMIN_LOGIN_PAGE} from './routes';
+import {ADMIN_HOME, ADMIN_LOGIN_PAGE} from './routes';
 
 export type AdminViewer = Pick<User, 'id' | 'name' | 'email'>;
+
+/**
+ * The FireAlert admin for an Auth0 user id (`sub`), or null when the user
+ * does not exist, is deleted, or is not ROLE_ADMIN.
+ */
+export async function findAdminBySub(sub: string): Promise<AdminViewer | null> {
+  const user = await prisma.user.findFirst({
+    where: {sub, deletedAt: null, roles: Role.ROLE_ADMIN},
+    select: {id: true, name: true, email: true},
+  });
+  return user;
+}
 
 type RequireAdminResult =
   | {ok: true; admin: AdminViewer}
@@ -24,7 +36,7 @@ export async function requireAdmin(
 
   const session = await auth0.getSession(ctx.req);
   if (!session) {
-    const returnTo = encodeURIComponent(ctx.resolvedUrl || '/admin');
+    const returnTo = encodeURIComponent(ctx.resolvedUrl || ADMIN_HOME);
     return {
       ok: false,
       redirect: {
@@ -34,14 +46,10 @@ export async function requireAdmin(
     };
   }
 
-  const user = await prisma.user.findFirst({
-    where: {sub: session.user.sub, deletedAt: null},
-    select: {id: true, name: true, email: true, roles: true},
-  });
-
-  if (!user || user.roles !== 'ROLE_ADMIN') {
+  const admin = await findAdminBySub(session.user.sub);
+  if (!admin) {
     return {ok: false, forbidden: {email: session.user.email ?? null}};
   }
 
-  return {ok: true, admin: {id: user.id, name: user.name, email: user.email}};
+  return {ok: true, admin};
 }

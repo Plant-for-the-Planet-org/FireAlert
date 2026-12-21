@@ -7,12 +7,15 @@ export const ADMIN_AUTH_ROUTES = {
   // The same path also shows the login page when there is no ?state=.
   callback: '/dash/login',
   profile: '/admin/auth/profile',
-  accessToken: '/admin/auth/access-token',
   backChannelLogout: '/admin/auth/backchannel-logout',
 } as const;
 
-/** The page admins land on when they are not signed in. */
-export const ADMIN_LOGIN_PAGE = '/dash/login';
+/**
+ * The page admins land on when they are not signed in. It lives under /dash
+ * (not /admin) because /dash/login is the callback URL already allowed in
+ * the Auth0 app, and the same path serves as the login page.
+ */
+export const ADMIN_LOGIN_PAGE = ADMIN_AUTH_ROUTES.callback;
 export const ADMIN_HOME = '/admin';
 
 /**

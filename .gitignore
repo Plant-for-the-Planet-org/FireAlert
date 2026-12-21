@@ -8,3 +8,6 @@ node_modules
 .idea
 .vercel
 .yarn
+
+# Local Claude Code dev-server config
+.claude/launch.json

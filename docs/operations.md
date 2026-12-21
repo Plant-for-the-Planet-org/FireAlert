@@ -41,10 +41,12 @@ Run the first four in that order, so each step sees the last one's result. `verc
 
 All server variables are checked in `apps/server/src/env.mjs`. Add new ones there and to `.env.sample`.
 
+The Auth0 names and their old-name fallbacks are mapped in one place, `apps/server/src/server/admin/auth0Env.mjs`. `env.mjs` validates them, and the admin login reads them through the same file, because it also runs in `src/proxy.ts`.
+
 | Group | Variables |
 | :---- | :-------- |
 | Database | `DATABASE_URL`, `DATABASE_URL_NON_POOLING`, `DATABASE_LOG_SLOWQUERY` |
-| Auth | `AUTH0_DOMAIN`, `AUTH0_ISSUER`, `AUTH0_WEB_CLIENT_ID`, `AUTH0_WEB_CLIENT_SECRET`, `AUTH0_SESSION_SECRET`, `APP_BASE_URL` (old `NEXT_AUTH0_*` / `NEXTAUTH_*` names still work) |
+| Auth | `AUTH0_DOMAIN`, `AUTH0_ISSUER`, `AUTH0_WEB_CLIENT_ID`, `AUTH0_WEB_CLIENT_SECRET`, `AUTH0_SESSION_SECRET`, `APP_BASE_URL` (see below) |
 | Push | `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`, `ONESIGNAL_APP_ID`, `ONESIGNAL_REST_API_KEY` |
 | SMS and WhatsApp | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `TWILIO_WHATSAPP_NUMBER`, `WHATSAPP_ENDPOINT_URL`, `WHATSAPP_ENDPOINT_AUTH_TOKEN`, `ALERT_SMS_DISABLED`, `ALERT_WHATSAPP_DISABLED` |
 | Email | `SMTP_URL`, `EMAIL_FROM`, `UNSUBSCRIBE_ENCRYPTION_KEY` |
@@ -54,6 +56,15 @@ All server variables are checked in `apps/server/src/env.mjs`. Add new ones ther
 | Monitoring | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN` |
 
 Set `SKIP_ENV_VALIDATION=1` to build without a full env (for example in CI).
+
+### Admin dashboard login
+
+`/admin` signs in with Auth0 through `/dash/login` (Google Workspace connection `plant-for-the-planet-org`) and needs a `User` with `roles = ROLE_ADMIN`.
+
+- Keys fall back to the old names: `AUTH0_WEB_CLIENT_ID` to `NEXT_AUTH0_CLIENT_ID`, `AUTH0_WEB_CLIENT_SECRET` to `NEXT_AUTH0_CLIENT_SECRET`, `AUTH0_SESSION_SECRET` to `NEXTAUTH_SECRET` (at least 32 characters).
+- `APP_BASE_URL` has no fallback. Set it in production; leave it unset on Vercel previews so the URL comes from the request.
+- In the Auth0 app, `<base>/dash/login` must be an allowed callback URL and `<base>` an allowed logout URL.
+- If the config is missing or invalid, `/admin` and `/dash/login` return 404 and a `[admin-auth]` warning is logged. Nothing else in the app is affected.
 
 ## Deploy
 

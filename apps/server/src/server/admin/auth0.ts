@@ -52,6 +52,9 @@ export const getAdminAuth0 = (): Auth0Client | null => {
       appBaseUrl: config.appBaseUrl,
       signInReturnToPath: ADMIN_HOME,
       routes: ADMIN_AUTH_ROUTES,
+      // The dashboard renders on the server and never needs the user's Auth0
+      // access token in the browser, so do not expose it.
+      enableAccessTokenEndpoint: false,
       authorizationParameters: {scope: 'openid profile email'},
       session: {
         rolling: true,

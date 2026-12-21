@@ -1,6 +1,6 @@
 /** "12 min", "3.5 h", "2.1 d". Null-safe, for durations in minutes. */
 export function formatMinutes(min: number | null): string {
-  if (min === null) return '–';
+  if (min === null) return '-';
   const abs = Math.abs(min);
   const sign = min < 0 ? '-' : '';
   if (abs < 60) return `${sign}${Math.round(abs)} min`;

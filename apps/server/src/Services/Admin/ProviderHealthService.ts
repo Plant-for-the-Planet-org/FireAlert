@@ -1,4 +1,4 @@
-import type {PrismaClient} from '@prisma/client';
+import {type ProviderHealthRepository} from './ProviderHealthRepository';
 
 export type ProviderStatus = 'ok' | 'late' | 'down' | 'inactive';
 
@@ -23,9 +23,13 @@ export interface ProviderHealthReport {
   providers: ProviderHealth[];
 }
 
-// A provider is "late" once it missed one full fetch cycle, and "down" once
-// it missed DOWN_AFTER_CYCLES cycles (or never ran).
+// Status is based on how many fetch cycles have passed since the last run.
+// Waiting up to one cycle is normal (the next run is not due yet).
+// LATE_AFTER_CYCLES = 2 means at least one scheduled run was missed.
+// DOWN_AFTER_CYCLES = 3 means two or more runs were missed.
+const LATE_AFTER_CYCLES = 2;
 const DOWN_AFTER_CYCLES = 3;
+// Slack for cron timing, so a run that is a few minutes behind is not "late".
 const GRACE_MIN = 5;
 
 export function getProviderStatus(
@@ -36,94 +40,68 @@ export function getProviderStatus(
   if (!isActive) return 'inactive';
   if (minutesSinceLastRun === null) return 'down';
   if (!fetchFrequencyMin) return 'ok';
-  const missed = (minutesSinceLastRun - GRACE_MIN) / fetchFrequencyMin;
-  if (missed >= DOWN_AFTER_CYCLES) return 'down';
-  if (missed >= 2) return 'late'; // 1 cycle is normal wait, 2 means one was missed
+  const cyclesSinceLastRun =
+    (minutesSinceLastRun - GRACE_MIN) / fetchFrequencyMin;
+  if (cyclesSinceLastRun >= DOWN_AFTER_CYCLES) return 'down';
+  if (cyclesSinceLastRun >= LATE_AFTER_CYCLES) return 'late';
   return 'ok';
 }
 
-type CountRow = {
-  providerId: string;
-  events24h: bigint;
-  events7d: bigint;
-  unprocessed: bigint;
-  lastEventDate: Date | null;
+const STATUS_ORDER: Record<ProviderStatus, number> = {
+  down: 0,
+  late: 1,
+  ok: 2,
+  inactive: 3,
 };
 
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
 /**
- * Read-only health report for every GeoEventProvider.
- * Timestamps in GeoEvent are stored as UTC without time zone, so all
- * comparisons use (now() AT TIME ZONE 'UTC'), like the fetcher cron does.
+ * Read-only health report for every GeoEventProvider, built only from
+ * existing data (provider settings and GeoEvent rows).
  */
-export async function getProviderHealthReport(
-  prisma: PrismaClient,
-  now: Date = new Date(),
-): Promise<ProviderHealthReport> {
-  const [providers, counts] = await Promise.all([
-    prisma.geoEventProvider.findMany({
-      select: {
-        id: true,
-        name: true,
-        clientId: true,
-        type: true,
-        isActive: true,
-        fetchFrequency: true,
-        lastRun: true,
-      },
-    }),
-    prisma.$queryRaw<CountRow[]>`
-      SELECT
-        "geoEventProviderId" AS "providerId",
-        COUNT(*) FILTER (WHERE "eventDate" >= (now() AT TIME ZONE 'UTC') - INTERVAL '24 hours') AS "events24h",
-        COUNT(*) FILTER (WHERE "eventDate" >= (now() AT TIME ZONE 'UTC') - INTERVAL '7 days') AS "events7d",
-        COUNT(*) FILTER (WHERE "isProcessed" = false) AS "unprocessed",
-        MAX("eventDate") AS "lastEventDate"
-      FROM "GeoEvent"
-      GROUP BY "geoEventProviderId"
-    `,
-  ]);
+export class ProviderHealthService {
+  constructor(private readonly repository: ProviderHealthRepository) {}
 
-  const countsById = new Map(counts.map(r => [r.providerId, r]));
+  async getReport(now: Date = new Date()): Promise<ProviderHealthReport> {
+    const [providers, counts] = await Promise.all([
+      this.repository.findProviders(),
+      this.repository.countEventsByProvider(),
+    ]);
+    const countsById = new Map(counts.map(c => [c.providerId, c]));
 
-  const rows: ProviderHealth[] = providers.map(p => {
-    const c = countsById.get(p.id);
-    const minutesSinceLastRun = p.lastRun
-      ? Math.max(0, Math.round((now.getTime() - p.lastRun.getTime()) / 60000))
-      : null;
-    return {
-      id: p.id,
-      name: p.name,
-      clientId: p.clientId,
-      type: p.type,
-      isActive: p.isActive,
-      fetchFrequencyMin: p.fetchFrequency,
-      lastRun: iso(p.lastRun),
-      minutesSinceLastRun,
-      status: getProviderStatus(
-        p.isActive,
-        p.fetchFrequency,
+    const rows: ProviderHealth[] = providers.map(p => {
+      const c = countsById.get(p.id);
+      const minutesSinceLastRun = p.lastRun
+        ? Math.max(0, Math.round((now.getTime() - p.lastRun.getTime()) / 60000))
+        : null;
+      return {
+        id: p.id,
+        name: p.name,
+        clientId: p.clientId,
+        type: p.type,
+        isActive: p.isActive,
+        fetchFrequencyMin: p.fetchFrequency,
+        lastRun: iso(p.lastRun),
         minutesSinceLastRun,
-      ),
-      events24h: Number(c?.events24h ?? 0),
-      events7d: Number(c?.events7d ?? 0),
-      unprocessed: Number(c?.unprocessed ?? 0),
-      lastEventDate: iso(c?.lastEventDate ?? null),
-    };
-  });
+        status: getProviderStatus(
+          p.isActive,
+          p.fetchFrequency,
+          minutesSinceLastRun,
+        ),
+        events24h: c?.events24h ?? 0,
+        events7d: c?.events7d ?? 0,
+        unprocessed: c?.unprocessed ?? 0,
+        lastEventDate: iso(c?.lastEventDate ?? null),
+      };
+    });
 
-  const order: Record<ProviderStatus, number> = {
-    down: 0,
-    late: 1,
-    ok: 2,
-    inactive: 3,
-  };
-  rows.sort(
-    (a, b) =>
-      order[a.status] - order[b.status] ||
-      (a.name ?? a.clientId).localeCompare(b.name ?? b.clientId),
-  );
+    rows.sort(
+      (a, b) =>
+        STATUS_ORDER[a.status] - STATUS_ORDER[b.status] ||
+        (a.name ?? a.clientId).localeCompare(b.name ?? b.clientId),
+    );
 
-  return {generatedAt: now.toISOString(), providers: rows};
+    return {generatedAt: now.toISOString(), providers: rows};
+  }
 }

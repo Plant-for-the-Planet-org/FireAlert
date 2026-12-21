@@ -28,8 +28,9 @@ import {
 import {ADMIN_AUTH_ROUTES} from '../../server/admin/routes';
 import {requireAdmin} from '../../server/admin/requireAdmin';
 import {prisma} from '../../server/db';
+import {ProviderHealthRepository} from '../../Services/Admin/ProviderHealthRepository';
 import {
-  getProviderHealthReport,
+  ProviderHealthService,
   type ProviderHealthReport,
   type ProviderStatus,
 } from '../../Services/Admin/ProviderHealthService';
@@ -49,7 +50,9 @@ export const getServerSideProps: GetServerSideProps<Props> = async ctx => {
     return {props: {kind: 'forbidden', email: auth.forbidden.email}};
   }
 
-  const report = await getProviderHealthReport(prisma);
+  const report = await new ProviderHealthService(
+    new ProviderHealthRepository(prisma),
+  ).getReport();
   return {props: {kind: 'ok', email: auth.admin.email, report}};
 };
 

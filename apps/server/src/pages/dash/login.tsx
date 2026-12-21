@@ -14,7 +14,7 @@ import {
   googleLoginUrl,
   safeReturnTo,
 } from '../../server/admin/routes';
-import {prisma} from '../../server/db';
+import {findAdminBySub} from '../../server/admin/requireAdmin';
 
 // Login page for the admin dashboard. The same path is also the Auth0
 // callback (src/proxy.ts sends requests with ?state= to the SDK instead).
@@ -40,14 +40,8 @@ export const getServerSideProps: GetServerSideProps<Props> = async ctx => {
   const returnTo = safeReturnTo(ctx.query.returnTo);
   const session = await auth0.getSession(ctx.req);
 
-  if (session) {
-    const user = await prisma.user.findFirst({
-      where: {sub: session.user.sub, deletedAt: null},
-      select: {roles: true},
-    });
-    if (user?.roles === 'ROLE_ADMIN') {
-      return {redirect: {destination: returnTo, permanent: false}};
-    }
+  if (session && (await findAdminBySub(session.user.sub))) {
+    return {redirect: {destination: returnTo, permanent: false}};
   }
 
   const errorCode =
