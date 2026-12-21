@@ -8,8 +8,8 @@ order: 2
 
 ## What you need
 
-- Node.js 22 or newer
-- Yarn 1.22.x
+- Node.js 26 (LTS). The exact version is in `.nvmrc`.
+- Yarn 4, through Corepack. The version is set by `packageManager` in `package.json`.
 - PostgreSQL with the PostGIS extension
 
 ## 1. Clone and install
@@ -17,8 +17,13 @@ order: 2
 ```bash
 git clone https://github.com/Plant-for-the-Planet-org/FireAlert
 cd FireAlert
+nvm install              # uses the version in .nvmrc
+npm install -g corepack  # Node 25 and newer no longer ship Corepack
+corepack enable          # `yarn` now picks the version this repo asks for
 yarn install
 ```
+
+If you switch to a branch that still uses Yarn 1, run `yarn install` again. Corepack picks the right Yarn for each branch.
 
 ## 2. Add your `.env`
 
