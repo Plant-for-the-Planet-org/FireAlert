@@ -10,6 +10,23 @@ prepare_react_native_project!
 
 $RNMapboxMapsImpl = 'mapbox'
 
+# @rnmapbox/maps 10.3.19 does not compile with React Native 0.89: RN made
+# RCTEventEmitter's constantsToExport non-null, but RNMBXOfflineModule still
+# returns an implicitly unwrapped optional. Fix the return type in place.
+# Remove this once a @rnmapbox/maps release supports RN 0.89.
+def patch_rnmapbox_offline_module!
+  package_json = Pod::Executable.execute_command('node', ['-p',
+    'require.resolve("@rnmapbox/maps/package.json", {paths: [process.argv[1]]})',
+    __dir__]).strip
+  file = File.join(File.dirname(package_json), 'ios/RNMBX/Offline/RNMBXOfflineModule.swift')
+  return unless File.exist?(file)
+  source = File.read(file)
+  old = 'public func constantsToExport() -> [AnyHashable: Any]! {'
+  return unless source.include?(old)
+  File.write(file, source.sub(old, 'public func constantsToExport() -> [AnyHashable: Any] {'))
+  Pod::UI.puts 'Patched RNMBXOfflineModule.constantsToExport for React Native 0.89'
+end
+
 linkage = ENV['USE_FRAMEWORKS']
 if linkage
   use_frameworks! :linkage => linkage.to_sym
@@ -28,6 +45,7 @@ target 'FireAlert' do
   )
 
   pre_install do |installer|
+    patch_rnmapbox_offline_module!
     $RNMapboxMaps.pre_install(installer)
   end
 
