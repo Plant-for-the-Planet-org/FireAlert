@@ -2,6 +2,14 @@
 
 Date: 2026-12-21. Versions checked on npm and the official blogs on this date.
 
+**Decision: path (a), done in this PR.** RN 0.89.1 on the New Architecture. Extra findings while doing it:
+
+- React Native Firebase 27 gets Firebase through Swift Package Manager (CocoaPods Firebase stopped at 12.19.3). That needs dynamic pod linkage, so the Podfile now uses `use_frameworks! :linkage => :dynamic`.
+- `@rnmapbox/maps` 10.3 uses Mapbox Maps SDK v11 on iOS (was v10). Its latest release (10.3.19) does not build with RN 0.89 on either platform, so `scripts/patch-rnmapbox.js` fixes two source lines in `node_modules` (runs on `yarn install` and from the Podfile). Remove it when rnmapbox supports RN 0.89.
+- `react-native-auth0` 6 needs Android `minSdkVersion` 26 (was 24). Android 7.x devices are dropped.
+- The server workspace pins React 19.1.0 and yarn nests that copy under shared packages (`@tanstack/react-query`, `@trpc/react-query`). Metro and Jest now always resolve React from the app, so the bundle has one React (19.3.0). Bumping the server to React 19.3 would remove the nested copies.
+- Kept on purpose: Babel 7, Jest 29, ESLint 8, TypeScript 6 (what the RN 0.89 template uses), React 19.3.0 exact (must match the RN renderer).
+
 ## Where we are today
 
 - `react-native` 0.81.4, `react` 19.1.0, `@react-native-community/cli` 15.0.1. Bare RN CLI, no Expo.
