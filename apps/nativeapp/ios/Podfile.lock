@@ -1649,30 +1649,6 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - react-native-document-viewer (1.0.3):
-    - hermes-engine
-    - RCTRequired
-    - RCTTypeSafety
-    - React-bridging
-    - React-Core
-    - React-Core-prebuilt
-    - React-cxxstableapi
-    - React-debug
-    - React-Fabric
-    - React-FabricImage
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/core
-    - ReactNativeDependencies
-    - Yoga
   - react-native-geolocation-service (5.3.1):
     - React
   - react-native-netinfo (12.1.2):
@@ -2776,7 +2752,6 @@ DEPENDENCIES:
   - React-microtasksnativemodule (from `../../../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - React-mutationobservernativemodule (from `../../../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver`)
   - "react-native-document-picker (from `../../../node_modules/@react-native-documents/picker`)"
-  - "react-native-document-viewer (from `../../../node_modules/@react-native-documents/viewer`)"
   - react-native-geolocation-service (from `../../../node_modules/react-native-geolocation-service`)
   - "react-native-netinfo (from `../../../node_modules/@react-native-community/netinfo`)"
   - react-native-safe-area-context (from `../../../node_modules/react-native-safe-area-context`)
@@ -2823,7 +2798,7 @@ DEPENDENCIES:
   - "RNFBApp (from `../../../node_modules/@react-native-firebase/app`)"
   - "RNFBMessaging (from `../../../node_modules/@react-native-firebase/messaging`)"
   - RNGestureHandler (from `../../../node_modules/react-native-gesture-handler`)
-  - "rnmapbox-maps (from `../node_modules/@rnmapbox/maps`)"
+  - "rnmapbox-maps (from `../../../node_modules/@rnmapbox/maps`)"
   - RNNotifee (from `../../../node_modules/react-native-notify-kit`)
   - RNReanimated (from `../../../node_modules/react-native-reanimated`)
   - RNScreens (from `../../../node_modules/react-native-screens`)
@@ -2946,8 +2921,6 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver"
   react-native-document-picker:
     :path: "../../../node_modules/@react-native-documents/picker"
-  react-native-document-viewer:
-    :path: "../../../node_modules/@react-native-documents/viewer"
   react-native-geolocation-service:
     :path: "../../../node_modules/react-native-geolocation-service"
   react-native-netinfo:
@@ -3041,7 +3014,7 @@ EXTERNAL SOURCES:
   RNGestureHandler:
     :path: "../../../node_modules/react-native-gesture-handler"
   rnmapbox-maps:
-    :path: "../node_modules/@rnmapbox/maps"
+    :path: "../../../node_modules/@rnmapbox/maps"
   RNNotifee:
     :path: "../../../node_modules/react-native-notify-kit"
   RNReanimated:
@@ -3114,7 +3087,6 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: 714e653e73b1624f697ca36bbeb3dbd3bc2f7c5b
   React-mutationobservernativemodule: 095a6cb5dc0363931cfaefd9c90139c35f970332
   react-native-document-picker: d36f7eb8da7865a28bf0d1f6a355f601b4537aa0
-  react-native-document-viewer: 84ad3a23c58347ee5be3a0bae708c998aafb5bfb
   react-native-geolocation-service: 32b2c2a3b91e70ce2a8d0c684801aaeb0a07e0ec
   react-native-netinfo: fa83fa125f4df1617ce28f84731659e73908c618
   react-native-safe-area-context: 34aa4b91762aaa179094dfd26ee1834dca3aab82
