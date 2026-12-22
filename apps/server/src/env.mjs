@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {resolveAuth0WebEnv} from './server/admin/auth0Env.mjs';
 
 const coerceBooleanWithDefault = defaultValue =>
   z
@@ -24,9 +25,22 @@ const server = z.object({
   DATABASE_URL_NON_POOLING: z.string().url(),
   NODE_ENV: z.enum(['development', 'test', 'production']),
 
-  NEXT_PUBLIC_AUTH0_CLIENT_ID: z.string(),
-  NEXT_PUBLIC_AUTH0_ISSUER: z.string(),
-  NEXT_PUBLIC_AUTH0_DOMAIN: z.string(),
+  // Auth0 (server-only: no NEXT_PUBLIC_ prefix, never sent to the browser).
+  AUTH0_DOMAIN: z.string(),
+  AUTH0_ISSUER: z.string(),
+  // Auth0 web application, also used for the admin dashboard login.
+  AUTH0_WEB_CLIENT_ID: z.string(),
+  // If the secret or session secret is missing, /admin returns 404.
+  AUTH0_WEB_CLIENT_SECRET: z.string().optional(),
+  // Encrypts the admin session cookie. openssl rand -hex 32
+  // Not length-checked here on purpose: a short old NEXTAUTH_SECRET must not
+  // stop the whole app. The dashboard turns itself off instead (see
+  // src/server/admin/config.ts).
+  AUTH0_SESSION_SECRET: z.string().optional(),
+  // Public base URL of this app, e.g. https://firealert.plant-for-the-planet.org
+  // Leave unset on Vercel previews: it is then taken from the request.
+  // New variable (no old fallback), so checking it cannot break old deployments.
+  APP_BASE_URL: z.string().url().optional(),
   // OneSignal configuration for push notifications. If not provided, push notifications will be disabled.
   ONESIGNAL_APP_ID: z.string().optional(),
   ONESIGNAL_REST_API_KEY: z.string().optional(),
@@ -165,9 +179,8 @@ const processEnv = {
     : process.env.DATABASE_URL,
   // DATABASE_PRISMA_URL is set by VERCEL POSTGRES and had pooling built in.
   NODE_ENV: process.env.NODE_ENV,
-  NEXT_PUBLIC_AUTH0_CLIENT_ID: process.env.NEXT_AUTH0_CLIENT_ID,
-  NEXT_PUBLIC_AUTH0_ISSUER: process.env.AUTH0_ISSUER,
-  NEXT_PUBLIC_AUTH0_DOMAIN: process.env.AUTH0_DOMAIN,
+  // Auth0 names and their old-name fallbacks: src/server/admin/auth0Env.mjs
+  ...resolveAuth0WebEnv(process.env),
   ONESIGNAL_APP_ID: process.env.ONESIGNAL_APP_ID,
   ONESIGNAL_REST_API_KEY: process.env.ONESIGNAL_REST_API_KEY,
   FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,

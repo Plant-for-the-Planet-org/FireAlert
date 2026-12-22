@@ -102,7 +102,7 @@ interface Auth0User {
 // User Handlers
 export async function handleNewUser(bearer_token: string) {
   // Fetch user data from Auth0
-  const response = await fetch(`${env.NEXT_PUBLIC_AUTH0_DOMAIN}/userinfo`, {
+  const response = await fetch(`${env.AUTH0_DOMAIN}/userinfo`, {
     method: 'GET',
     headers: {
       'Content-Type': 'application/json',

@@ -8,3 +8,9 @@ node_modules
 .idea
 .vercel
 .yarn
+
+# Local Claude Code dev-server config
+.claude/launch.json
+
+# Seed data exported from production (real user data and keys)
+seed-data/

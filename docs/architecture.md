@@ -53,14 +53,20 @@ apps/server/
 ├── prisma/                 schema and migrations
 ├── public/                 static files (also docs images)
 └── src/
+    ├── proxy.ts            Next.js proxy (middleware): admin login routes only
     ├── pages/              Next.js pages and API routes
     │   ├── api/cron/       CRON endpoints
     │   ├── api/trpc/       tRPC handler
     │   ├── alert/          public alert page
     │   ├── incident/       public incident page
+    │   ├── admin/          admin dashboard (ROLE_ADMIN only)
+    │   ├── dash/login      admin login page, also the Auth0 callback
     │   └── docs/           this docs site
     ├── server/api/routers/ tRPC routers (site, alert, alertMethod, siteIncident, user, project, ...)
+    ├── server/admin/       admin login: Auth0 client, env, routes, role check
+    ├── Components/admin/   admin UI (shadcn/ui, styles scoped to #admin-root)
     ├── Services/           business logic
+    │   ├── Admin/          admin reports (provider health)
     │   ├── GeoEventProvider/
     │   ├── GeoEvent/
     │   ├── SiteAlert/
