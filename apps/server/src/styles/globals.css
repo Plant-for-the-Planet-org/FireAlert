@@ -1,3 +1,9 @@
+/*
+ * Keep this @config. Tailwind 3 remembers the last @config it read, so without it
+ * this file is built with the admin config and public pages lose their styles.
+ */
+@config "../../tailwind.config.js";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

@@ -66,7 +66,7 @@ apps/server/
     ├── server/admin/       admin login: Auth0 client, env, routes, role check
     ├── Components/admin/   admin UI (shadcn/ui, styles scoped to #admin-root)
     ├── Services/           business logic
-    │   ├── Admin/          admin reports (provider health)
+    │   ├── Admin/          admin reports (overview, providers, messages, incidents, usage, look up)
     │   ├── GeoEventProvider/
     │   ├── GeoEvent/
     │   ├── SiteAlert/

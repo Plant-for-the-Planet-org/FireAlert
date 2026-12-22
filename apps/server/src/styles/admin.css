@@ -3,36 +3,56 @@
 @tailwind components;
 @tailwind utilities;
 
-/* shadcn/ui theme tokens (neutral), scoped to the admin dashboard. */
+/* Open Sans, the FireAlert and Planet font (licence: public/admin/OFL.txt). */
+@font-face {
+  font-family: 'FA Admin Sans';
+  src: url('/admin/OpenSans-Variable.ttf');
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/*
+ * shadcn/ui theme tokens with the FireAlert colors, scoped to the admin
+ * dashboard. Source: apps/nativeapp/app/styles/colors.ts
+ */
 #admin-root {
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%;
+  --background: 240 100% 99%; /* #FAFAFF */
+  --foreground: 0 0% 31%; /* #4F4F4F */
   --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
-  --primary: 240 5.9% 10%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
-  --destructive: 0 72% 51%;
-  --destructive-foreground: 0 0% 98%;
-  --warning: 32 95% 44%;
-  --warning-foreground: 0 0% 98%;
-  --success: 142 71% 35%;
-  --success-foreground: 0 0% 98%;
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 240 5.9% 10%;
+  --card-foreground: 0 0% 31%;
+  --heading: 0 0% 25%;
+  --primary: 10 76% 62%; /* coral #E86F56: marks, bars, focus */
+  --primary-foreground: 0 0% 100%;
+  /* Coral darkened so button fills and small link text reach 4.5:1. */
+  --primary-strong: 10 61% 47%;
+  --primary-soft: 12 83% 98%; /* #FEF6F4 */
+  --primary-end: 29 98% 49%; /* gradient end #FA7902 */
+  --secondary: 210 14% 95%;
+  --secondary-foreground: 0 0% 31%;
+  --muted: 210 14% 96%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 12 83% 97%;
+  --accent-foreground: 0 0% 25%;
+  /* Problems are a dark red, so they do not read as the brand coral. */
+  --destructive: 0 74% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-soft: 0 86% 96%;
+  --warning: 28 87% 62%; /* #F2994A */
+  --warning-foreground: 26 80% 28%;
+  --warning-soft: 30 90% 94%;
+  --success: 94 60% 30%; /* app green #68B030, darkened */
+  --success-foreground: 0 0% 100%;
+  --success-soft: 94 55% 93%;
+  --border: 210 14% 91%; /* #E6E9EC */
+  --input: 210 12% 82%;
+  --ring: 10 76% 62%;
   --radius: 0.5rem;
 
   min-height: 100vh;
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+  font-family: 'FA Admin Sans', 'Open Sans', system-ui, -apple-system,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -54,6 +74,23 @@
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
+}
+#admin-root ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#admin-root dl,
+#admin-root dd {
+  margin: 0;
+}
+#admin-root a {
+  color: inherit;
+  text-decoration: none;
+}
+#admin-root input {
+  font: inherit;
+  color: inherit;
 }
 #admin-root table {
   border-collapse: collapse;
