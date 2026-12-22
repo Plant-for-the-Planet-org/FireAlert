@@ -27,7 +27,11 @@ If you switch to a branch that still uses Yarn 1, run `yarn install` again. Core
 
 ## 2. Add your `.env`
 
-Copy `.env.sample` to `.env` in the repo root. Both apps read this one file.
+Copy `.env.sample` twice: to `apps/server/.env` for the server, and to `.env` in the repo root for the native app.
+
+The server's local scripts (`dev:local`, `build:local`, `start:local`) read only `apps/server/.env`. The `db:*` scripts read it first, then the root `.env` for anything missing. The plain `dev`, `build` and `start` scripts load the root `.env` first, so a key in both files takes the root value.
+
+`AUTH0_DOMAIN` must start with `https://`.
 
 The two values you need to boot the server are the database URLs:
 
@@ -52,7 +56,7 @@ The PostGIS triggers that build each site's detection area and pick its geo slic
 ## 4. Run the apps
 
 ```bash
-yarn dev                 # server on http://localhost:3000
+yarn dev:local           # server on http://localhost:3000, uses apps/server/.env
 yarn nativeapp start     # Metro bundler
 yarn nativeapp ios       # or: yarn nativeapp android
 ```
@@ -61,7 +65,7 @@ For the native app setup (env vars, simulators, tests) see [Native App](./native
 
 ## 5. Read the docs locally
 
-The docs are part of the server. With `yarn dev` running, open [http://localhost:3000/docs](http://localhost:3000/docs). Edits to files in `docs/` show up on reload.
+The docs are part of the server. With `yarn dev:local` running, open [http://localhost:3000/docs](http://localhost:3000/docs). Edits to files in `docs/` show up on reload.
 
 ## Useful scripts
 

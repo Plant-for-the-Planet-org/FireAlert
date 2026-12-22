@@ -13,6 +13,9 @@
     "server": "yarn workspace @firealert/server",
     "dev": "yarn server dev",
     "start": "yarn workspace @firealert/server heroku-start",
+    "build:local": "yarn server build:local",
+    "dev:local": "yarn server dev:local",
+    "start:local": "yarn server start:local",
     "heroku-postbuild": "yarn workspace @firealert/server build"
   },
   "workspaces": [
