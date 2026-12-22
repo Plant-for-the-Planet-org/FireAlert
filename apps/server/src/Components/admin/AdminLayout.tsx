@@ -11,7 +11,7 @@ import {
 import Head from 'next/head';
 import Link from 'next/link';
 import {useRouter} from 'next/router';
-import type {ReactNode} from 'react';
+import {useEffect, useRef, type ReactNode} from 'react';
 import {ADMIN_AUTH_ROUTES} from '../../server/admin/routes';
 import {cn} from './lib/utils';
 
@@ -48,7 +48,12 @@ interface Props {
 }
 
 export function AdminLayout({title, email, children}: Props) {
-  const {pathname} = useRouter();
+  const {pathname, asPath} = useRouter();
+  // The content scrolls on its own on large screens, so Next.js cannot reset it.
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    content.current?.scrollTo(0, 0);
+  }, [asPath]);
   // Detail pages belong to the look up section.
   const current = /\/(users|sites)\//.test(pathname)
     ? '/admin/search'
@@ -65,8 +70,8 @@ export function AdminLayout({title, email, children}: Props) {
         {email === undefined ? (
           <main className="px-6 py-8">{children}</main>
         ) : (
-          <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-            <aside className="relative flex flex-col border-b bg-card lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
+          <div className="lg:grid lg:h-screen lg:grid-cols-[15rem_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
+            <aside className="relative flex flex-col border-b bg-card lg:min-h-0 lg:border-b-0 lg:border-r">
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary to-primary-end"
@@ -87,7 +92,7 @@ export function AdminLayout({title, email, children}: Props) {
               </div>
               <nav
                 aria-label="Main"
-                className="flex flex-col gap-3 px-3 pb-3 lg:overflow-y-auto">
+                className="flex flex-col gap-3 px-3 pb-3 lg:min-h-0 lg:overflow-y-auto">
                 {NAV.map(({title, items}) => (
                   <div key={title ?? 'top'}>
                     {title && (
@@ -130,9 +135,13 @@ export function AdminLayout({title, email, children}: Props) {
                 </a>
               </div>
             </aside>
-            <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
-              {children}
-            </main>
+            <div
+              ref={content}
+              className="relative lg:overflow-y-auto lg:overscroll-contain">
+              <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-8">
+                {children}
+              </main>
+            </div>
           </div>
         )}
       </div>

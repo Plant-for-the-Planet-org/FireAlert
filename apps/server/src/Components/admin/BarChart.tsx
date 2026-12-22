@@ -61,26 +61,29 @@ export function BarChart({
         <span>{formatDay(points[0]!.day)}</span>
         <span>{formatDay(points[points.length - 1]!.day)}</span>
       </div>
-      <table className="sr-only">
-        <thead>
-          <tr>
-            <th>Day</th>
-            {series.map(s => (
-              <th key={s.label}>{s.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {points.map(p => (
-            <tr key={p.day}>
-              <td>{formatDay(p.day)}</td>
-              {p.values.map((v, j) => (
-                <td key={j}>{v}</td>
+      {/* A table ignores the 1px size of sr-only, so a wrapper hides it. */}
+      <div className="sr-only">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              {series.map(s => (
+                <th key={s.label}>{s.label}</th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map(p => (
+              <tr key={p.day}>
+                <td>{formatDay(p.day)}</td>
+                {p.values.map((v, j) => (
+                  <td key={j}>{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
