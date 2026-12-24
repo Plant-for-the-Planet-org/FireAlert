@@ -81,7 +81,7 @@
     "@react-native/typescript-config": "0.81.0",
     "@types/react": "^19.1.0",
     "babel-jest": "^29.6.3",
-    "babel-plugin-module-resolver": "^5.0.2",
+    "babel-plugin-module-resolver": "patch:babel-plugin-module-resolver@npm%3A5.0.2#~/.yarn/patches/babel-plugin-module-resolver-npm-5.0.2-1c0ea0d3cb.patch",
     "eslint": "^8.19.0",
     "jest": "^29.6.3",
     "react-native-dotenv": "^3.4.11",
