@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import RNFS from 'react-native-fs';
 import Toast, {useToast} from 'react-native-toast-notifications';
-import {DOMParser} from 'xmldom';
+import {DOMParser} from '@xmldom/xmldom';
 
 import {BackArrowIcon, CrossIcon, UploadCloud} from '../../assets/svgs';
 import {CustomButton, DropDown, FloatingInput} from '../../components';
@@ -34,6 +34,24 @@ import {
   fileExtensionExtract,
   fileNameExtract,
 } from '../../utils/fileExtensionExtract';
+
+// Prefixes that KML files often use without declaring them.
+const KML_NAMESPACES = {
+  atom: 'http://www.w3.org/2005/Atom',
+  gx: 'http://www.google.com/kml/ext/2.2',
+  kml: 'http://www.opengis.net/kml/2.2',
+  xsi: 'http://www.w3.org/2001/XMLSchema-instance',
+};
+
+// @xmldom/xmldom throws on input the old xmldom accepted: undeclared prefixes,
+// and a byte order mark or blank space before the XML declaration.
+const parseKml = (text: string) =>
+  kml(
+    new DOMParser({xmlns: KML_NAMESPACES}).parseFromString(
+      text.replace(/^[\uFEFF\s]+/, ''),
+      'text/xml',
+    ),
+  );
 
 const UploadPolygon = () => {
   const navigation = useNavigation();
@@ -184,8 +202,14 @@ const UploadPolygon = () => {
           toast.show('file contains wrong Json', {type: 'warning'});
         }
       } else if (fileExtensionExtract(pickerResult?.name) === 'kml') {
-        const theKml = new DOMParser().parseFromString(read);
-        const converted = kml(theKml);
+        let converted;
+        try {
+          converted = parseKml(read);
+        } catch (e) {
+          console.warn('Unable to parse the KML file:', e);
+          toast.show('file contains invalid KML', {type: 'warning'});
+          return;
+        }
         if (gjv.valid(converted)) {
           if (converted?.features?.length === 1) {
             setValidToUpload(true);
