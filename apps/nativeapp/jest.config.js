@@ -1,5 +1,7 @@
+const path = require('path');
+
 module.exports = {
-  preset: 'react-native',
+  preset: '@react-native/jest-preset',
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   transformIgnorePatterns: [
@@ -17,6 +19,9 @@ module.exports = {
   ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/app/$1',
+    // One React for every package (see metro.config.js).
+    '^react$': require.resolve('react'),
+    '^react/(.*)$': path.dirname(require.resolve('react/package.json')) + '/$1',
   },
   testEnvironment: 'node',
 };

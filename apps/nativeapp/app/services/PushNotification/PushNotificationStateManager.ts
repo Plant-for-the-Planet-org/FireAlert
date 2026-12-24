@@ -7,7 +7,7 @@ import {AppState, type AppStateStatus, Platform} from 'react-native';
 import notifee, {
   AndroidImportance,
   AuthorizationStatus,
-} from '@notifee/react-native';
+} from 'react-native-notify-kit';
 import {
   getMessaging,
   getToken,

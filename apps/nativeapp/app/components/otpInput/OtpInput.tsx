@@ -6,10 +6,10 @@ import React, {
   useState,
 } from 'react';
 import {
-  NativeSyntheticEvent,
   StyleSheet,
   TextInput,
-  TextInputKeyPressEventData,
+  TextInputInstance,
+  TextInputKeyPressEvent,
   View,
 } from 'react-native';
 
@@ -38,7 +38,7 @@ export interface OtpInputHandle {
 
 const OtpInput = React.forwardRef<OtpInputHandle, IOtpInputProps>(
   ({onCodeFilled, onCodeChanged, code, pinCount = DEFAULT_PIN_COUNT}, ref) => {
-    const inputRefs = useRef<Array<TextInput | null>>([]);
+    const inputRefs = useRef<Array<TextInputInstance | null>>([]);
     const [focusedIndex, setFocusedIndex] = useState<number>(-1);
 
     // Slot positions are the source of truth. `code` is a gapless string, so
@@ -124,7 +124,7 @@ const OtpInput = React.forwardRef<OtpInputHandle, IOtpInputProps>(
     };
 
     const handleKeyPress = (
-      event: NativeSyntheticEvent<TextInputKeyPressEventData>,
+      event: TextInputKeyPressEvent,
       index: number,
     ) => {
       if (event.nativeEvent.key !== 'Backspace') return;

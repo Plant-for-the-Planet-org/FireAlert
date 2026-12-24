@@ -4,25 +4,25 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-require_relative '../../../node_modules/@react-native-community/cli-platform-ios/native_modules'
-
 platform :ios, '15.1'
-
-ENV['RCT_NEW_ARCH_ENABLED'] = '0'
 
 prepare_react_native_project!
 
 $RNMapboxMapsImpl = 'mapbox'
 
-# React Native Firebase with static frameworks (see use_frameworks! below)
-$RNFirebaseAsStaticFramework = true
+# @rnmapbox/maps 10.3.19 does not build with React Native 0.89. The script
+# fixes its sources in node_modules (it also runs on yarn postinstall).
+def patch_rnmapbox!
+  Pod::Executable.execute_command('node', [File.join(__dir__, '../scripts/patch-rnmapbox.js')])
+end
 
 linkage = ENV['USE_FRAMEWORKS']
 if linkage
   use_frameworks! :linkage => linkage.to_sym
 else
-  # Static linkage required for Reanimated 3.x C++ modules
-  use_frameworks! :linkage => :static
+  # React Native Firebase 27 pulls Firebase through Swift Package Manager,
+  # which needs dynamic linkage (static linkage gives duplicate symbols).
+  use_frameworks! :linkage => :dynamic
 end
 
 target 'FireAlert' do
@@ -34,6 +34,7 @@ target 'FireAlert' do
   )
 
   pre_install do |installer|
+    patch_rnmapbox!
     $RNMapboxMaps.pre_install(installer)
   end
 
