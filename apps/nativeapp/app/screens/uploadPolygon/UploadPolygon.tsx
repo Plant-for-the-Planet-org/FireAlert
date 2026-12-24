@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import RNFS from 'react-native-fs';
 import Toast, {useToast} from 'react-native-toast-notifications';
-import {DOMParser} from 'xmldom';
+import {DOMParser} from '@xmldom/xmldom';
 
 import {BackArrowIcon, CrossIcon, UploadCloud} from '../../assets/svgs';
 import {CustomButton, DropDown, FloatingInput} from '../../components';
@@ -184,7 +184,11 @@ const UploadPolygon = () => {
           toast.show('file contains wrong Json', {type: 'warning'});
         }
       } else if (fileExtensionExtract(pickerResult?.name) === 'kml') {
-        const theKml = new DOMParser().parseFromString(read);
+        // xmldom rejects a byte order mark before the XML declaration
+        const theKml = new DOMParser().parseFromString(
+          read.replace(/^\uFEFF/, ''),
+          'text/xml',
+        );
         const converted = kml(theKml);
         if (gjv.valid(converted)) {
           if (converted?.features?.length === 1) {
