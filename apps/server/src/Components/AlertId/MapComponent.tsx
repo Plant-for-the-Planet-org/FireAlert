@@ -1,3 +1,4 @@
+import type {Feature} from 'geojson';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Image from 'next/image';
 import React, {FC} from 'react';
@@ -70,10 +71,11 @@ const MapComponent: FC<Props> = ({alertData}) => {
   let polygon = alertData.polygon;
 
   // Convert polygon data to GeoJSON format
+  // `polygon` is Prisma JSON, so cast it to the GeoJSON type <Source> expects.
   const polygonGeoJSON = {
     type: 'Feature',
     geometry: polygon,
-  };
+  } as unknown as Feature;
 
   // Calculate the bounding box and center point of the polygon
   let bbox;

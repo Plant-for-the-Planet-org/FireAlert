@@ -36,7 +36,7 @@ export default async function dbCleanup(req: NextApiRequest, res: NextApiRespons
         const remoteIdValidation = remoteIdSchema.safeParse(remoteId)
         if(!remoteIdValidation.success){
             res.status(400).json({
-                message: remoteIdValidation.error.errors.map(e => e.message).join(", "),
+                message: remoteIdValidation.error.issues.map(e => e.message).join(", "),
                 status: 400
             });
             return;

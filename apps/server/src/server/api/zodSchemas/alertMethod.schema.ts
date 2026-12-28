@@ -6,7 +6,10 @@ export const createAlertMethodSchema = z
   .object({
     method: z.enum(['email', 'sms', 'device', 'whatsapp', 'webhook']),
     destination: z.string({
-      required_error: 'Destination of alert method must be specified',
+      error: issue =>
+        issue.input === undefined
+          ? 'Destination of alert method must be specified'
+          : undefined,
     }),
     deviceName: z.string().optional(),
     deviceId: z.string().optional(),
