@@ -10,6 +10,7 @@ This repo is a Yarn workspace with two apps:
 ## Quick start
 
 ```shell
+nvm install && npm install -g corepack && corepack enable   # Node from .nvmrc, Yarn 4
 yarn install
 cp .env.sample .env   # then fill in the database URLs
 yarn server db:deploy

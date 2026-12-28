@@ -6,8 +6,7 @@
   "author": "Plant-for-the-Planet <info@plant-for-the-planet.org>",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0",
-    "yarn": "1.22.x"
+    "node": "26.x"
   },
   "scripts": {
     "nativeapp": "yarn workspace @firealert/nativeapp",
@@ -21,29 +20,24 @@
     "packages/*"
   ],
   "devDependencies": {
-    "dotenv-cli": "^10.0.0",
     "prettier": "2.8.8"
   },
-  "packageManager": "yarn@1.22.22",
+  "packageManager": "yarn@4.19.0",
   "prisma": {
     "schema": "apps/server/prisma/schema.prisma"
   },
-  "dependencies": {
-    "@photostructure/tz-lookup": "^11.5.0"
-  },
   "resolutions": {
-    "**/@firebase/firestore/@grpc/grpc-js": "~1.14.7",
-    "**/@sentry/bundler-plugin-core/glob": "^14.0.6",
-    "**/@sentry/bundler-plugins/glob": "^14.0.6",
-    "**/@typescript-eslint/typescript-estree/minimatch": "^11.0.8",
-    "**/babel-plugin-module-resolver/glob/minimatch": "^11.0.8",
-    "**/css-select/css-what": "^8.1.0",
-    "**/css-select/domutils": "^4.1.0",
-    "**/fast-xml-parser": "^5.12.1",
-    "**/gaxios/rimraf/glob": "^14.0.6",
-    "**/gaxios/uuid": "^11.1.1",
-    "**/google-gax/rimraf/glob": "^14.0.6",
-    "**/googleapis-common/uuid": "^11.1.1",
-    "**/sp-react-native-in-app-updates/underscore": "^1.13.8"
+    "@grpc/grpc-js@npm:~1.9.0": "~1.14.7",
+    "css-what@npm:^6.1.0": "^8.1.0",
+    "domutils@npm:^3.0.1": "^4.1.0",
+    "fast-xml-parser@npm:^4.4.1": "^5.12.1",
+    "glob@npm:^9.3.3": "^14.0.6",
+    "glob@npm:^10.3.7": "^14.0.6",
+    "glob@npm:^13.0.6": "^14.0.6",
+    "minimatch@npm:^8.0.2": "^11.0.8",
+    "minimatch@npm:^9.0.4": "^11.0.8",
+    "minimatch@npm:^10.2.2": "^11.0.8",
+    "underscore@npm:1.12.1": "^1.13.8",
+    "uuid@npm:^8.0.0": "^11.1.1"
   }
 }
