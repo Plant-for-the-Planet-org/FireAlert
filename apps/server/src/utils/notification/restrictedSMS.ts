@@ -2,6 +2,7 @@
 // if yes, return true, else false
 
 import phone from 'phone';
+import {getWhatsAppProvider} from '../../Services/WhatsApp';
 
 const restrictedCountryCodesSms = [
   'RU', // Russia
@@ -21,10 +22,6 @@ const restrictedCountryCodesSms = [
   // 'CA',
 ];
 
-const restrictedCountryCodesWhatsapp = [
-  'IN', // India
-];
-
 export const isPhoneNumberRestricted = (
   alertMethodMethod: string,
   phoneNumber: string,
@@ -34,6 +31,6 @@ export const isPhoneNumberRestricted = (
   if (alertMethodMethod === 'sms') {
     return restrictedCountryCodesSms.includes(countryCode);
   } else if (alertMethodMethod === 'whatsapp') {
-    return restrictedCountryCodesWhatsapp.includes(countryCode);
+    return getWhatsAppProvider().restrictedCountries.includes(countryCode);
   }
 };

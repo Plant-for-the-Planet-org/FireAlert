@@ -9,6 +9,7 @@
     "build": "yarn db:deploy && dotenv -e ../../.env next build",
     "dev": "dotenv -e ../../.env next dev",
     "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "test": "node --test \"src/**/*.test.mjs\"",
     "start": "dotenv -e ../../.env next start",
     "build:local": "yarn db:deploy && next build",
     "dev:local": "next dev -p 3000",

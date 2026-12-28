@@ -18,7 +18,8 @@ const initialState: SettingsState = {
       email: true,
       device: true,
       sms: true,
-      whatsapp: true,
+      // Hidden until the server says it is on
+      whatsapp: false,
       webhook: true,
     },
   },

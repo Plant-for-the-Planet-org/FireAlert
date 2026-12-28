@@ -33,15 +33,16 @@ export default async function testWhatsApp(req: NextApiRequest, res: NextApiResp
         });
     }
 
-    // URL encode the phone number
-    const encodedPhoneNumber: string = encodeURIComponent(destination);
+    // An unescaped "+" in the query arrives as a space
+    const phoneNumber = `+${destination.replace(/\D/g, '')}`;
 
     // Create the notification parameters for an alert
     const notificationParameters_alert: NotificationParameters = {
         message: "Fire detected inside Las Americas 7A",
         subject: "FireAlert", 
         url: "https://firealert.plant-for-the-planet.org/alert/6769f0f5-86cf-4cea-ba27-6e2dc4b58376", 
-        id: "notificationId",
+        // New on every call: OpenWA sends the same id only once
+        id: `test-${Date.now()}`,
         // authenticationMessage: true,
         // otp: "12345",
         siteName: 'PROBOSQUE 22',
@@ -63,7 +64,7 @@ export default async function testWhatsApp(req: NextApiRequest, res: NextApiResp
     try {
         // Use the NotifierRegistry to get the WhatsApp notifier
         const notifier = NotifierRegistry.get('whatsapp');
-        const isDelivered = await notifier.notify(encodedPhoneNumber, notificationParameters_alert);
+        const isDelivered = await notifier.notify(phoneNumber, notificationParameters_alert);
         
         if (isDelivered) {
             res.status(200).json({

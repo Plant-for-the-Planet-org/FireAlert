@@ -88,5 +88,5 @@ apps/server/
 | :--- | :---- |
 | Server | Next.js (Pages Router), tRPC, Prisma, PostgreSQL + PostGIS, Turf |
 | Native app | React Native, React Navigation, Redux Toolkit, React Query, tRPC client, Mapbox |
-| Sending | Firebase Cloud Messaging, OneSignal (legacy), Nodemailer, Twilio, WhatsApp endpoint |
+| Sending | Firebase Cloud Messaging, OneSignal (legacy), Nodemailer, Twilio, WhatsApp (own endpoint or OpenWA) |
 | Monitoring | Sentry, Logtail |

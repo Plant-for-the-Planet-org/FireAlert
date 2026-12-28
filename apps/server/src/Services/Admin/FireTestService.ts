@@ -17,6 +17,7 @@ import {GeoEventService} from '../GeoEvent/GeoEventService';
 import {CreateIncidentNotifications} from '../Notifications/CreateIncidentNotifications';
 import createNotifications from '../Notifications/CreateNotifications';
 import {SendIncidentNotifications} from '../Notifications/SendIncidentNotifications';
+import {getWhatsAppProvider} from '../WhatsApp';
 import sendNotifications, {
   buildAlertText,
 } from '../Notifications/SendNotifications';
@@ -408,7 +409,7 @@ function channelProblem(method: string): string | null {
   const ready: Record<string, unknown> = {
     email: env.SMTP_URL,
     sms: env.TWILIO_ACCOUNT_SID && env.TWILIO_PHONE_NUMBER,
-    whatsapp: env.WHATSAPP_ENDPOINT_URL && env.WHATSAPP_ENDPOINT_AUTH_TOKEN,
+    whatsapp: getWhatsAppProvider().isConfigured(),
     device: env.FIREBASE_PROJECT_ID ?? env.ONESIGNAL_APP_ID,
     webhook: true,
   };

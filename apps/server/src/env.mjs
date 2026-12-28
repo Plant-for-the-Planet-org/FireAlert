@@ -71,7 +71,16 @@ const server = z.object({
   CRON_KEY: z.string().optional(),
   NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN: z.string().optional(),
 
-  // WhatsApp configuration. If not provided, WhatsApp notifications will be disabled.
+  // WhatsApp gateway: 'webhook' (our own endpoint, default) or 'openwa'
+  // (self-hosted OpenWA). If the variables of the picked gateway are missing,
+  // WhatsApp notifications will be disabled.
+  WHATSAPP_PROVIDER: z
+    .enum(['webhook', 'openwa', ''])
+    .optional()
+    .transform(val => val || 'webhook'),
+  OPENWA_BASE_URL: z.string().optional(),
+  OPENWA_API_KEY: z.string().optional(),
+  OPENWA_SESSION_ID: z.string().optional(),
   WHATSAPP_ENDPOINT_URL: z.string().optional(),
   WHATSAPP_ENDPOINT_AUTH_TOKEN: z.string().optional(),
 
@@ -204,6 +213,10 @@ const processEnv = {
   CRON_KEY: process.env.CRON_KEY,
   NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN:
     process.env.NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN,
+  WHATSAPP_PROVIDER: process.env.WHATSAPP_PROVIDER,
+  OPENWA_BASE_URL: process.env.OPENWA_BASE_URL,
+  OPENWA_API_KEY: process.env.OPENWA_API_KEY,
+  OPENWA_SESSION_ID: process.env.OPENWA_SESSION_ID,
   WHATSAPP_ENDPOINT_URL: process.env.WHATSAPP_ENDPOINT_URL,
   WHATSAPP_ENDPOINT_AUTH_TOKEN: process.env.WHATSAPP_ENDPOINT_AUTH_TOKEN,
   ALERT_SMS_DISABLED: process.env.ALERT_SMS_DISABLED,
