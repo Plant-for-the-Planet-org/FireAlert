@@ -1,6 +1,6 @@
 import 'react-native-gesture-handler';
 import {AppRegistry} from 'react-native';
-import notifee, {EventType} from '@notifee/react-native';
+import notifee, {EventType} from 'react-native-notify-kit';
 import {
   getMessaging,
   setBackgroundMessageHandler,

@@ -2,7 +2,14 @@ const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
 const path = require('path');
 
 const projectRoot = __dirname;
-const repoRoot = path.resolve(__dirname, '../..'); // turborepo root
+const repoRoot = path.resolve(__dirname, '../..'); // yarn workspace root
+
+// The server workspace can pin a different React version. Yarn then nests
+// that copy under shared packages such as @tanstack/react-query and
+// @trpc/react-query. Always resolve React from the app itself so the bundle
+// has exactly one React, matching react-native's renderer.
+const appEntry = path.join(projectRoot, 'index.js');
+const isReactRequest = name => name === 'react' || name.startsWith('react/');
 
 const config = {
   transformer: {
@@ -24,44 +31,13 @@ const config = {
         get: (_, name) => path.resolve(repoRoot, 'node_modules', name),
       },
     ),
-  },
-};
-
-module.exports = mergeConfig(getDefaultConfig(projectRoot), config);
-
-/* 
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
-const path = require('path');
-
-const projectRoot = __dirname;
-const repoRoot = path.resolve(__dirname, '../..');
-
-const config = {
-  transformer: {
-    getTransformOptions: async () => ({
-      transform: {experimentalImportSupport: false, inlineRequires: true},
-    }),
-  },
-  watchFolders: [repoRoot],
-  resolver: {
-    unstable_enablePackageExports: true,
-    // App-local first, then root
-    nodeModulesPaths: [
-      path.resolve(projectRoot, 'node_modules'),
-      path.resolve(repoRoot, 'node_modules'),
-    ],
-    // Remove extraNodeModules proxy - it forces root resolution
     resolveRequest: (context, moduleName, platform) => {
-      // Force app-local resolution for critical packages
-      if (
-        moduleName.startsWith('@tanstack/') ||
-        moduleName.startsWith('@trpc/')
-      ) {
-        const localPath = path.resolve(projectRoot, 'node_modules', moduleName);
-        try {
-          require.resolve(localPath);
-          return context.resolveRequest(context, localPath, platform);
-        } catch {}
+      if (isReactRequest(moduleName)) {
+        return context.resolveRequest(
+          {...context, originModulePath: appEntry},
+          moduleName,
+          platform,
+        );
       }
       return context.resolveRequest(context, moduleName, platform);
     },
@@ -69,12 +45,3 @@ const config = {
 };
 
 module.exports = mergeConfig(getDefaultConfig(projectRoot), config);
- */
-
-/* 
-const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
-
-const config = {};
-
-module.exports = mergeConfig(getDefaultConfig(__dirname), config);
- */

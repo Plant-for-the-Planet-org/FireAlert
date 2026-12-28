@@ -12,13 +12,13 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import notifee, {EventType} from '@notifee/react-native';
+import notifee, {EventType} from 'react-native-notify-kit';
 import {
   getInitialNotification,
   getMessaging,
   onMessage,
   onNotificationOpenedApp,
-  type FirebaseMessagingTypes,
+  type RemoteMessage,
 } from '@react-native-firebase/messaging';
 
 import {useAppSelector} from '../hooks/redux/reduxHooks';
@@ -62,7 +62,7 @@ const toOpenPayload = (
 });
 
 const remoteMessagePayload = (
-  message: FirebaseMessagingTypes.RemoteMessage,
+  message: RemoteMessage,
 ): NotificationOpenPayload =>
   toOpenPayload(message.data as Record<string, unknown> | undefined);
 

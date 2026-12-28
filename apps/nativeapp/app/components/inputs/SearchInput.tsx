@@ -75,7 +75,7 @@ const SearchInput = (props: Props) => {
         style={inputStyles}
         placeholder={placeholder}
         placeholderTextColor={Colors.GRAY_DARK}
-        onFocus={setIsFocused}
+        onFocus={() => setIsFocused(true)}
         onChangeText={onChangeText}
         selectionColor={Colors.TEXT_COLOR}
         {...restOfProps}

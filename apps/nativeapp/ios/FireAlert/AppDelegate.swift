@@ -6,115 +6,68 @@ import FirebaseCore
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-  var window: UIWindow?
-
-  var reactNativeDelegate: ReactNativeDelegate?
-  var reactNativeFactory: RCTReactNativeFactory?
-
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     // Reads GoogleService-Info.plist. Must run before React Native starts.
     FirebaseApp.configure()
-
-    let delegate = ReactNativeDelegate()
-    let factory = RCTReactNativeFactory(delegate: delegate)
-    delegate.dependencyProvider = RCTAppDependencyProvider()
-
-    reactNativeDelegate = delegate
-    reactNativeFactory = factory
-
-    // The window and React Native start in SceneDelegate (UIScene lifecycle,
-    // required from iOS 27).
     return true
-  }
-
-  func application(
-    _ application: UIApplication,
-    configurationForConnecting connectingSceneSession: UISceneSession,
-    options: UIScene.ConnectionOptions
-  ) -> UISceneConfiguration {
-    let configuration = UISceneConfiguration(
-      name: "Default Configuration",
-      sessionRole: connectingSceneSession.role
-    )
-    configuration.delegateClass = SceneDelegate.self
-    return configuration
   }
 }
 
-class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+// The window and React Native start here (UIScene lifecycle, required from iOS 27).
+// Set as the scene delegate in Info.plist (UIApplicationSceneManifest).
+class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate {
   var window: UIWindow?
+  var reactNativeFactory: RCTReactNativeFactory?
 
   func scene(
     _ scene: UIScene,
     willConnectTo session: UISceneSession,
     options connectionOptions: UIScene.ConnectionOptions
   ) {
-    guard
-      let windowScene = scene as? UIWindowScene,
-      let appDelegate = UIApplication.shared.delegate as? AppDelegate,
-      let factory = appDelegate.reactNativeFactory
-    else { return }
+    guard let windowScene = scene as? UIWindowScene else {
+      return
+    }
 
-    let window = UIWindow(windowScene: windowScene)
-    self.window = window
-    appDelegate.window = window
+    dependencyProvider = RCTAppDependencyProvider()
+    reactNativeFactory = RCTReactNativeFactory(delegate: self)
+    window = UIWindow(windowScene: windowScene)
 
-    factory.startReactNative(
+    #if DEBUG
+    let devMenuConfiguration = RCTDevMenuConfiguration(
+      devMenuEnabled: true,
+      shakeGestureEnabled: true,
+      keyboardShortcutsEnabled: true
+    )
+    reactNativeFactory?.devMenuConfiguration = devMenuConfiguration
+    #endif
+
+    // connectionOptions carries cold start links (URL scheme and Universal
+    // Links), so Linking.getInitialURL() works.
+    reactNativeFactory?.startReactNative(
       withModuleName: "FireAlert",
       in: window,
-      launchOptions: Self.launchOptions(from: connectionOptions)
+      connectionOptions: connectionOptions
     )
   }
 
   // Custom URL scheme (firealert://...) while running -> RN Linking
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-    guard let url = URLContexts.first?.url else { return }
-    RCTLinkingManager.application(UIApplication.shared, open: url, options: [:])
+    RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
   }
 
   // Universal Links while running -> RN Linking
   func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
-    RCTLinkingManager.application(
-      UIApplication.shared,
-      continue: userActivity,
-      restorationHandler: { _ in }
-    )
-  }
-
-  // Cold start links arrive in connectionOptions, not launchOptions. Map them
-  // to the keys RCTLinkingManager reads for Linking.getInitialURL().
-  private static func launchOptions(
-    from connectionOptions: UIScene.ConnectionOptions
-  ) -> [UIApplication.LaunchOptionsKey: Any] {
-    var options: [UIApplication.LaunchOptionsKey: Any] = [:]
-    if let url = connectionOptions.urlContexts.first?.url {
-      options[.url] = url
-    }
-    if let activity = connectionOptions.userActivities.first(where: {
-      $0.activityType == NSUserActivityTypeBrowsingWeb
-    }) {
-      options[.userActivityDictionary] = [
-        "UIApplicationLaunchOptionsUserActivityTypeKey": activity.activityType,
-        "UIApplicationLaunchOptionsUserActivityKey": activity,
-      ]
-    }
-    return options
-  }
-}
-
-class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
-  override func sourceURL(for bridge: RCTBridge) -> URL? {
-    self.bundleURL()
+    RCTLinkingManager.scene(scene, continue: userActivity)
   }
 
   override func bundleURL() -> URL? {
-#if DEBUG
+    #if DEBUG
     RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
-#else
+    #else
     Bundle.main.url(forResource: "main", withExtension: "jsbundle")
-#endif
+    #endif
   }
 }
