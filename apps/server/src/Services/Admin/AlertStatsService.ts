@@ -2,6 +2,7 @@ import {type PrismaClient} from '@prisma/client';
 import {affectedSiteSelect, toAffectedSite} from './affected';
 import {paginate} from './paging';
 import {rangeStart} from './range';
+import {getSiteShapes} from './SiteShapeService';
 
 /** Site alerts in a time range: totals, plus one page of the newest ones. */
 export async function getAlertStats(
@@ -30,9 +31,16 @@ export async function getAlertStats(
       confidence: true,
       isProcessed: true,
       siteIncidentId: true,
+      latitude: true,
+      longitude: true,
       site: {select: affectedSiteSelect},
     },
   });
+
+  const shapes = await getSiteShapes(
+    prisma,
+    alerts.map(a => a.site.id),
+  );
 
   return {
     total,
@@ -40,6 +48,7 @@ export async function getAlertStats(
     high,
     inIncident,
     paging,
+    shapes,
     alerts: alerts.map(({site, eventDate, ...a}) => ({
       ...a,
       eventDate: eventDate.toISOString(),

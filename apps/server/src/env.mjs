@@ -107,6 +107,13 @@ const server = z.object({
   // Feature flag for refactored geo-event-fetcher pipeline. Defaults to false for safe rollout.
   USE_REFACTORED_PIPELINE: coerceBooleanWithDefault(false),
 
+  // Fire tests in the admin dashboard (/admin/tests). They write rows to the
+  // database and can send real messages. Unset: on in development only.
+  ADMIN_FIRE_TESTS: z
+    .union([z.literal('true'), z.literal('false'), z.literal('')])
+    .optional()
+    .transform(val => (val ? val === 'true' : undefined)),
+
   // NASA FIRMS API key for accessing fire/heat anomaly data. Optional - falls back to provider config if not set.
   FIRMS_MAP_KEY: z.string().optional(),
 
@@ -207,6 +214,7 @@ const processEnv = {
   NEXT_PUBLIC_HOST: process.env.NEXT_PUBLIC_HOST,
   UNSUBSCRIBE_ENCRYPTION_KEY: process.env.UNSUBSCRIBE_ENCRYPTION_KEY,
   FIRMS_MAP_KEY: process.env.FIRMS_MAP_KEY,
+  ADMIN_FIRE_TESTS: process.env.ADMIN_FIRE_TESTS,
   USE_REFACTORED_PIPELINE: process.env.USE_REFACTORED_PIPELINE,
   PROVIDER_CONCURRENCY: process.env.PROVIDER_CONCURRENCY,
   ENABLE_INCIDENT_NOTIFICATIONS: process.env.ENABLE_INCIDENT_NOTIFICATIONS,

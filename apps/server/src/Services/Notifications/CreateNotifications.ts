@@ -2,6 +2,7 @@ import {prisma} from '../../server/db';
 import {CustomError} from '../../utils/errorHandler';
 import {logger} from '../../server/logger';
 import {isSiteAlertMethod} from './NotificationRoutingConfig';
+import {type TestCreateScope} from './testRun';
 import {SiteIncidentReviewStatus} from '@prisma/client';
 
 // Logic in Prisma:
@@ -271,7 +272,12 @@ function processSiteAlertChunk(
 // Only create notifications for [email, whatsapp, sms]
 // Mark the alert as processed
 
-const createNotifications = async () => {
+const createNotifications = async (scope?: TestCreateScope) => {
+  // Soft-deleted rows (e.g. replaced OneSignal devices) get no alerts.
+  const methodWhere = {
+    deletedAt: null,
+    ...(scope && {userId: {in: scope.userIds}}),
+  };
   let totalNotificationsCreated = 0;
   const skippedByMethod: Record<string, number> = {
     device: 0,
@@ -286,6 +292,7 @@ const createNotifications = async () => {
     //Get all unprocessed alerts
     const unprocessedAlerts = await prisma.siteAlert.findMany({
       where: {
+        ...(scope && {id: {in: scope.ids}}),
         isProcessed: false,
         deletedAt: null,
         eventDate: {
@@ -306,8 +313,7 @@ const createNotifications = async () => {
             user: {
               select: {
                 alertMethods: {
-                  // Soft-deleted rows (e.g. replaced OneSignal devices) get no alerts.
-                  where: {deletedAt: null},
+                  where: methodWhere,
                   select: {
                     method: true,
                     destination: true,
@@ -322,7 +328,7 @@ const createNotifications = async () => {
                 user: {
                   select: {
                     alertMethods: {
-                      where: {deletedAt: null},
+                      where: methodWhere,
                       select: {
                         method: true,
                         destination: true,

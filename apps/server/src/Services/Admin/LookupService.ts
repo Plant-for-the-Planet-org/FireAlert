@@ -1,10 +1,14 @@
 import {type Prisma, type PrismaClient} from '@prisma/client';
 import {PAGE_SIZE, paginate} from './paging';
+import {getSiteShapes} from './SiteShapeService';
 
 // Support lookup of one user or site. It shows personal data, so only call it
 // from pages that passed requireAdmin.
 
 const RESULT_LIMIT = PAGE_SIZE;
+// Most sites and fires of one user that are sent to the map.
+const MAP_SITE_LIMIT = 200;
+const MAP_FIRE_LIMIT = 500;
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
 export async function search(prisma: PrismaClient, query: string) {
@@ -63,7 +67,7 @@ export async function search(prisma: PrismaClient, query: string) {
 export type SearchResult = Awaited<ReturnType<typeof search>>;
 
 /** Device tokens and webhook URLs can hold secrets, so only show a hint. */
-function maskDestination(method: string, destination: string): string {
+export function maskDestination(method: string, destination: string): string {
   if (method === 'device') return `…${destination.slice(-6)}`;
   if (method === 'webhook') {
     try {
@@ -132,7 +136,45 @@ const toMethod = (m: Method) => ({
   destination: maskDestination(m.method, m.destination),
 });
 
-const isUsable = (m: Method) => m.isVerified && m.isEnabled;
+export const isUsable = (m: Pick<Method, 'isVerified' | 'isEnabled'>) =>
+  m.isVerified && m.isEnabled;
+
+/** All sites of a user and their newest fires, for the map. */
+async function getUserMap(prisma: PrismaClient, listed: string[], id: string) {
+  const live = {userId: id, deletedAt: null};
+  const fireWhere = {deletedAt: null, site: live};
+  const [sites, siteTotal, fires, fireTotal] = await Promise.all([
+    prisma.site.findMany({
+      where: live,
+      orderBy: [{name: 'asc'}, {id: 'asc'}],
+      take: MAP_SITE_LIMIT,
+      select: {id: true, name: true},
+    }),
+    prisma.site.count({where: live}),
+    prisma.siteAlert.findMany({
+      where: fireWhere,
+      orderBy: [{eventDate: 'desc'}, {id: 'desc'}],
+      take: MAP_FIRE_LIMIT,
+      select: {
+        id: true,
+        eventDate: true,
+        detectedBy: true,
+        latitude: true,
+        longitude: true,
+        site: {select: {id: true, name: true}},
+      },
+    }),
+    prisma.siteAlert.count({where: fireWhere}),
+  ]);
+  return {
+    sites,
+    siteTotal,
+    fireTotal,
+    fires: fires.map(f => ({...f, eventDate: f.eventDate.toISOString()})),
+    // Sites in the list always get a border, also past the site limit.
+    shapes: await getSiteShapes(prisma, [...sites.map(s => s.id), ...listed]),
+  };
+}
 
 export async function getUserDetail(
   prisma: PrismaClient,
@@ -173,9 +215,14 @@ export async function getUserDetail(
   });
   if (!user) return null;
 
-  const messages = await recentMessages(prisma, {
-    siteAlert: {site: {userId: id}},
-  });
+  const [messages, map] = await Promise.all([
+    recentMessages(prisma, {siteAlert: {site: {userId: id}}}),
+    getUserMap(
+      prisma,
+      user.sites.map(s => s.id),
+      id,
+    ),
+  ]);
 
   // Plain reasons why this person may not get alerts.
   const reasons: string[] = [];
@@ -202,6 +249,7 @@ export async function getUserDetail(
       ...s,
       stopAlertUntil: iso(s.stopAlertUntil),
     })),
+    map,
     messages,
   };
 }
@@ -234,13 +282,18 @@ export async function getSiteDetail(prisma: PrismaClient, id: string) {
           confidence: true,
           distance: true,
           isProcessed: true,
+          latitude: true,
+          longitude: true,
         },
       },
     },
   });
   if (!site) return null;
 
-  const messages = await recentMessages(prisma, {siteAlert: {siteId: id}});
+  const [messages, shapes] = await Promise.all([
+    recentMessages(prisma, {siteAlert: {siteId: id}}),
+    getSiteShapes(prisma, [id]),
+  ]);
   const paused = !!site.stopAlertUntil && site.stopAlertUntil > new Date();
 
   const reasons: string[] = [];
@@ -265,6 +318,7 @@ export async function getSiteDetail(prisma: PrismaClient, id: string) {
       ...a,
       eventDate: a.eventDate.toISOString(),
     })),
+    shapes,
     messages,
   };
 }

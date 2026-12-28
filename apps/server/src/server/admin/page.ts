@@ -1,8 +1,16 @@
 import type {GetServerSideProps, GetServerSidePropsContext} from 'next';
+import {fireTestsEnabled} from './fireTests';
 import {requireAdmin} from './requireAdmin';
+import {SIDEBAR_COOKIE} from './sidebar';
 
 export type AdminPageProps<T> =
-  | {kind: 'ok'; email: string; data: T}
+  | {
+      kind: 'ok';
+      email: string;
+      fireTests: boolean;
+      sidebarHidden: boolean;
+      data: T;
+    }
   | {kind: 'forbidden'; email: string | null};
 
 /**
@@ -25,6 +33,14 @@ export function adminPage<T>(
 
     const data = await load(ctx);
     if (data === null) return {notFound: true};
-    return {props: {kind: 'ok', email: auth.admin.email, data}};
+    return {
+      props: {
+        kind: 'ok',
+        email: auth.admin.email,
+        fireTests: fireTestsEnabled(),
+        sidebarHidden: ctx.req.cookies[SIDEBAR_COOKIE] === 'hidden',
+        data,
+      },
+    };
   };
 }

@@ -8,15 +8,23 @@ import {Card, CardContent, CardHeader, CardTitle} from './ui/card';
 export function AdminPage<T>({
   title,
   page,
+  split,
   children,
 }: {
   title: string;
   page: AdminPageProps<T>;
+  /** The page renders a SplitView, which fills the whole content area. */
+  split?: boolean;
   children: (data: T) => ReactNode;
 }) {
   if (page.kind === 'ok') {
     return (
-      <AdminLayout title={title} email={page.email}>
+      <AdminLayout
+        title={title}
+        email={page.email}
+        fireTests={page.fireTests}
+        sidebarHidden={page.sidebarHidden}
+        split={split}>
         {children(page.data)}
       </AdminLayout>
     );

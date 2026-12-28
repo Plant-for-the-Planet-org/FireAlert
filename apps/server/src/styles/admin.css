@@ -75,6 +75,7 @@
   font-size: inherit;
   font-weight: inherit;
 }
+#admin-root ol,
 #admin-root ul {
   list-style: none;
   margin: 0;
@@ -88,7 +89,8 @@
   color: inherit;
   text-decoration: none;
 }
-#admin-root input {
+#admin-root input,
+#admin-root select {
   font: inherit;
   color: inherit;
 }
@@ -102,6 +104,11 @@
   background: transparent;
   cursor: pointer;
   padding: 0;
+}
+/* The reset above also removes the border of the map's scale bar. */
+#admin-root .maplibregl-ctrl-scale {
+  border: 2px solid #333;
+  border-top-width: 0;
 }
 #admin-root code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

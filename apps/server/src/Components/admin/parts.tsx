@@ -86,9 +86,20 @@ export function RangeTabs({value}: {value: Range}) {
   );
 }
 
-export function Stats({children}: {children: ReactNode}) {
+export function Stats({
+  compact,
+  children,
+}: {
+  /** Always two columns, for the narrow half of a split page. */
+  compact?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <dl className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:grid-cols-4">
+    <dl
+      className={cn(
+        'mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border',
+        !compact && 'lg:grid-cols-4',
+      )}>
       {children}
     </dl>
   );

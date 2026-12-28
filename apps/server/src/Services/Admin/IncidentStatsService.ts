@@ -2,6 +2,10 @@ import {type PrismaClient} from '@prisma/client';
 import {affectedSiteSelect, toAffectedSite} from './affected';
 import {paginate} from './paging';
 import {fillDays, rangeStart} from './range';
+import {getSiteShapes} from './SiteShapeService';
+
+/** Most fires of one incident that are sent to the map, newest first. */
+const FIRES_PER_INCIDENT = 200;
 
 export async function getIncidentStats(
   prisma: PrismaClient,
@@ -42,14 +46,26 @@ export async function getIncidentStats(
         reviewStatus: true,
         site: {select: affectedSiteSelect},
         latestSiteAlert: {select: {eventDate: true}},
+        siteAlerts: {
+          where: {deletedAt: null},
+          orderBy: {eventDate: 'desc'},
+          take: FIRES_PER_INCIDENT,
+          select: {latitude: true, longitude: true},
+        },
         _count: {select: {siteAlerts: true}},
       },
     }),
   ]);
 
+  const shapes = await getSiteShapes(
+    prisma,
+    active.map(i => i.site.id),
+  );
+
   return {
     activeCount,
     paging,
+    shapes,
     started,
     stopped,
     medianHours: duration[0]?.hours ?? null,
@@ -65,6 +81,7 @@ export async function getIncidentStats(
       lastAlertAt: i.latestSiteAlert.eventDate.toISOString(),
       alerts: i._count.siteAlerts,
       reviewStatus: i.reviewStatus,
+      fires: i.siteAlerts,
     })),
   };
 }

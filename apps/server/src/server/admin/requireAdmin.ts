@@ -1,5 +1,5 @@
 import {Role, type User} from '@prisma/client';
-import type {GetServerSidePropsContext, Redirect} from 'next';
+import type {GetServerSidePropsContext, NextApiRequest, Redirect} from 'next';
 import {prisma} from '../db';
 import {getAdminAuth0} from './auth0';
 import {ADMIN_HOME, ADMIN_LOGIN_PAGE} from './routes';
@@ -23,6 +23,14 @@ type RequireAdminResult =
   | {ok: false; redirect: Redirect}
   | {ok: false; notFound: true}
   | {ok: false; forbidden: {email: string | null}};
+
+/** The admin of an API request under /api/admin, or null. */
+export async function getApiAdmin(
+  req: NextApiRequest,
+): Promise<AdminViewer | null> {
+  const session = await getAdminAuth0()?.getSession(req);
+  return session ? findAdminBySub(session.user.sub) : null;
+}
 
 /**
  * Checks the Auth0 web session and that the matching FireAlert user has

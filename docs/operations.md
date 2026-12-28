@@ -52,7 +52,7 @@ The Auth0 names and their old-name fallbacks are mapped in one place, `apps/serv
 | Email | `SMTP_URL`, `EMAIL_FROM`, `UNSUBSCRIBE_ENCRYPTION_KEY` |
 | Data | `FIRMS_MAP_KEY`, `PROVIDER_CONCURRENCY`, `USE_REFACTORED_PIPELINE` |
 | Incidents | `INCIDENT_RESOLUTION_HOURS`, `INCIDENT_PROXIMITY_KM`, `NOTIFICATION_BATCH_SIZE` |
-| Platform | `PLANET_API_URL`, `NEXT_PUBLIC_HOST`, `PUBLIC_API_CACHING`, `CRON_KEY` |
+| Platform | `PLANET_API_URL`, `NEXT_PUBLIC_HOST`, `PUBLIC_API_CACHING`, `CRON_KEY`, `ADMIN_FIRE_TESTS` |
 | Monitoring | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN` |
 
 Set `SKIP_ENV_VALIDATION=1` to build without a full env (for example in CI).
@@ -65,6 +65,30 @@ Set `SKIP_ENV_VALIDATION=1` to build without a full env (for example in CI).
 - `APP_BASE_URL` has no fallback. Set it in production; leave it unset on Vercel previews so the URL comes from the request.
 - In the Auth0 app, `<base>/dash/login` must be an allowed callback URL and `<base>` an allowed logout URL.
 - If the config is missing or invalid, `/admin` and `/dash/login` return 404 and a `[admin-auth]` warning is logged. Nothing else in the app is affected.
+
+### Admin dashboard maps
+
+Fire alerts, Fire incidents, and the user and site pages show a map beside the tables (above them on small screens). Click a row or a fire to focus it.
+
+- The user page draws at most 200 sites and the newest 500 fires. An incident draws its newest 200 fires. The map says when some are left out.
+- Site borders are simplified for the map, so they can be off by up to about 50 m.
+- The `fa_admin_sidebar` cookie remembers if the sidebar is hidden.
+
+### Fire tests
+
+`/admin/tests` lets an admin make fires by hand and run the cron steps one by one. It is on in development. Anywhere else it needs `ADMIN_FIRE_TESTS=true`.
+
+1. Pick users and their sites, then create fires.
+2. Run the steps in the cron order: `geo-event-fetcher`, `site-incident-manager`, `notification-creator`, `notification-sender`.
+3. Use **Add more fires** to test growing and merging incidents, and **End the fire now** to test the end message.
+
+Good to know:
+
+- The steps use the cron services, but only for rows of that test. They do not call the cron routes, which handle every waiting row.
+- Fires, alerts, incidents and messages are saved in the normal tables and stay there. They carry `testRunId` in `data`.
+- Only the picked users get messages, and each one starts with `[TEST]`. Sending is real and needs a confirmation.
+- **Do not turn it on where the real crons run.** They also pick up test alerts, and would message everyone linked to the site, not only the picked users.
+- `GEOSTATIONARY` is not offered, because its alerts never lead to a message.
 
 ## Deploy
 

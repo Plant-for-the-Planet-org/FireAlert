@@ -10,6 +10,7 @@ import NotifierRegistry from '../Notifier/NotifierRegistry';
 import {NOTIFICATION_METHOD} from '../Notifier/methodConstants';
 import {unsubscribeService} from '../AlertMethod/UnsubscribeService';
 import type {Notification, SiteAlert, Site} from '@prisma/client';
+import {labelTestMessage} from './testRun';
 
 type SiteAlertWithSite = SiteAlert & {
   site: Site;
@@ -28,11 +29,38 @@ type FailedAlertMethod = {
 const ALERT_SMS_DISABLED = env.ALERT_SMS_DISABLED;
 const ALERT_WHATSAPP_DISABLED = env.ALERT_WHATSAPP_DISABLED;
 
+/** Text for the per-alert methods (device, webhook). */
+export function buildAlertText(siteAlert: SiteAlertWithSite) {
+  const {confidence, latitude, longitude, distance, site} = siteAlert;
+  const siteName = site.name ? site.name : '';
+
+  // if distance = 0 then the fire is inside the site's original geometry
+  // if distance > 0 then the fire is outside the site's original geometry
+  // message should change depending on the distance
+  const distanceKm = Math.round(distance / 1000);
+  let input = `${distanceKm} km outside`;
+  if (distance == 0) {
+    input = `inside`;
+  }
+
+  const checkLatLong = `Check ${latitude}, ${longitude} for fires.`;
+  return {
+    input,
+    checkLatLong,
+    subject: `Likely fire ${input} ${siteName} 🔥`,
+    message: `Detected ${input} ${siteName} with ${confidence} confidence. ${checkLatLong}`,
+  };
+}
+
 // get all undelivered Notifications and using relation from SiteAlert, get the data on Site
 // for each notification, send the notification to the destination
 // After sending notification update the notification table to set isDelivered to true and sentAt to current time
 // If notification fails to send, increment the failCount in all alertMethods table where destination and method match.
-const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
+// `onlyIds` limits the run to these notifications (fire tests).
+const sendNotifications = async (
+  {req}: AdditionalOptions,
+  onlyIds?: string[],
+): Promise<number> => {
   const alertMethodsExclusionList = [];
   if (ALERT_SMS_DISABLED)
     alertMethodsExclusionList.push(NOTIFICATION_METHOD.SMS);
@@ -47,6 +75,7 @@ const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
   while (continueProcessing) {
     const notifications = await prisma.notification.findMany({
       where: {
+        ...(onlyIds && {id: {in: onlyIds}}),
         isSkipped: false,
         isDelivered: false,
         sentAt: null,
@@ -177,39 +206,10 @@ const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
           // const siteId = site.id;
           // const userId = site.userId;
 
-          // if distance = 0 then the fire is inside the site's original geometry
-          // if distance > 0 then the fire is outside the site's original geometry
-          // message should change depending on the distance
-
-          // // if eventDate is over 24 hours ago, then the fire is old therefore do not send the message
-          // const eventDate24HoursAgo = new Date();
-          // if (eventDate > eventDate24HoursAgo) {
-          //     logger(`Event date is over 24 hours ago. Not sending notification.`, "info");
-          //     await prisma.notification.update({
-          //         where: { id: id },
-          //         data: {
-          //             isDelivered: true,
-          //         }
-          //     })
-          //     return;
-          // }
-
           const siteName = site.name ? site.name : '';
-
-          const distanceKm = Math.round(distance / 1000);
-          let input = `${distanceKm} km outside`;
-          if (distance == 0) {
-            input = `inside`;
-          }
-
-          const checkLatLong = `Check ${latitude}, ${longitude} for fires.`;
-          const subject = `Likely fire ${input} ${siteName} 🔥`;
-
-          let message = `Detected ${input} ${siteName} with ${confidence} confidence. ${checkLatLong}`;
-
-          if (distance == 0) {
-            message = `Detected ${input} ${siteName} with ${confidence} confidence. ${checkLatLong}`;
-          }
+          const {input, checkLatLong, subject, ...text} =
+            buildAlertText(siteAlert);
+          let {message} = text;
           const url = `https://firealert.plant-for-the-planet.org/alert/${alertId}`;
           // Device notifications use the custom scheme so iOS/Android open the app directly instead of Safari/browser (Universal Links not yet configured).
           const notifUrl =
@@ -279,8 +279,7 @@ const sendNotifications = async ({req}: AdditionalOptions): Promise<number> => {
 
           const notificationParameters: NotificationParameters = {
             id: id,
-            message: message,
-            subject: subject,
+            ...labelTestMessage(siteAlert, alertMethod, {subject, message}),
             url: notifUrl,
             unsubscribeToken: unsubscribeToken,
             alert: {

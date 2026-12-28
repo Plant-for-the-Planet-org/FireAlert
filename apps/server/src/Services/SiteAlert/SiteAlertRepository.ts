@@ -174,6 +174,7 @@ export class SiteAlertRepository {
    * @param providerId - The provider ID
    * @param clientId - The client ID
    * @param slice - The slice value
+   * @param onlySiteIds - Limit to these sites (fire tests). Default: every site.
    * @returns Number of alerts created
    */
   async createAlertsForPolar(
@@ -181,7 +182,11 @@ export class SiteAlertRepository {
     providerId: string,
     clientId: string,
     slice: string,
+    onlySiteIds?: string[],
   ): Promise<number> {
+    const siteFilter = onlySiteIds
+      ? Prisma.sql`AND s.id = ANY(${onlySiteIds}::text[])`
+      : Prisma.empty;
     try {
       const siteAlertCreationQuery = Prisma.sql`INSERT INTO "SiteAlert" (id, TYPE, "isProcessed", "eventDate", "detectedBy", confidence, latitude, longitude, "siteId", "data", "distance")
   
@@ -211,6 +216,7 @@ export class SiteAlertRepository {
           AND e."isProcessed" = FALSE
           AND e. "geoEventProviderId" = ${providerId}
           AND s.slices @> ('["' || ${slice} || '"]')::jsonb
+          ${siteFilter}
           AND ST_Within(ST_SetSRID(ST_MakePoint(e.longitude, e.latitude), 4326), ST_GeomFromEWKB(decode(dg_elem, 'hex')))
           AND NOT EXISTS (
               SELECT 1
@@ -245,6 +251,7 @@ export class SiteAlertRepository {
           AND e."isProcessed" = FALSE
           AND e. "geoEventProviderId" = ${providerId}
           AND s.slices @> ('["' || ${slice} || '"]')::jsonb
+          ${siteFilter}
           AND (s.type = 'Polygon' OR s.type = 'Point')
           AND NOT EXISTS (
               SELECT 1
