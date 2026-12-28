@@ -71,7 +71,16 @@ const server = z.object({
   CRON_KEY: z.string().optional(),
   NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN: z.string().optional(),
 
-  // WhatsApp configuration. If not provided, WhatsApp notifications will be disabled.
+  // WhatsApp gateway: 'webhook' (our own endpoint, default) or 'openwa'
+  // (self-hosted OpenWA). If the variables of the picked gateway are missing,
+  // WhatsApp notifications will be disabled.
+  WHATSAPP_PROVIDER: z
+    .enum(['webhook', 'openwa', ''])
+    .optional()
+    .transform(val => val || 'webhook'),
+  OPENWA_BASE_URL: z.string().optional(),
+  OPENWA_API_KEY: z.string().optional(),
+  OPENWA_SESSION_ID: z.string().optional(),
   WHATSAPP_ENDPOINT_URL: z.string().optional(),
   WHATSAPP_ENDPOINT_AUTH_TOKEN: z.string().optional(),
 
@@ -106,6 +115,13 @@ const server = z.object({
 
   // Feature flag for refactored geo-event-fetcher pipeline. Defaults to false for safe rollout.
   USE_REFACTORED_PIPELINE: coerceBooleanWithDefault(false),
+
+  // Fire tests in the admin dashboard (/admin/tests). They write rows to the
+  // database and can send real messages. Unset: on in development only.
+  ADMIN_FIRE_TESTS: z
+    .union([z.literal('true'), z.literal('false'), z.literal('')])
+    .optional()
+    .transform(val => (val ? val === 'true' : undefined)),
 
   // NASA FIRMS API key for accessing fire/heat anomaly data. Optional - falls back to provider config if not set.
   FIRMS_MAP_KEY: z.string().optional(),
@@ -197,6 +213,10 @@ const processEnv = {
   CRON_KEY: process.env.CRON_KEY,
   NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN:
     process.env.NEXT_PUBLIC_LOGTAIL_SOURCE_TOKEN,
+  WHATSAPP_PROVIDER: process.env.WHATSAPP_PROVIDER,
+  OPENWA_BASE_URL: process.env.OPENWA_BASE_URL,
+  OPENWA_API_KEY: process.env.OPENWA_API_KEY,
+  OPENWA_SESSION_ID: process.env.OPENWA_SESSION_ID,
   WHATSAPP_ENDPOINT_URL: process.env.WHATSAPP_ENDPOINT_URL,
   WHATSAPP_ENDPOINT_AUTH_TOKEN: process.env.WHATSAPP_ENDPOINT_AUTH_TOKEN,
   ALERT_SMS_DISABLED: process.env.ALERT_SMS_DISABLED,
@@ -207,6 +227,7 @@ const processEnv = {
   NEXT_PUBLIC_HOST: process.env.NEXT_PUBLIC_HOST,
   UNSUBSCRIBE_ENCRYPTION_KEY: process.env.UNSUBSCRIBE_ENCRYPTION_KEY,
   FIRMS_MAP_KEY: process.env.FIRMS_MAP_KEY,
+  ADMIN_FIRE_TESTS: process.env.ADMIN_FIRE_TESTS,
   USE_REFACTORED_PIPELINE: process.env.USE_REFACTORED_PIPELINE,
   PROVIDER_CONCURRENCY: process.env.PROVIDER_CONCURRENCY,
   ENABLE_INCIDENT_NOTIFICATIONS: process.env.ENABLE_INCIDENT_NOTIFICATIONS,

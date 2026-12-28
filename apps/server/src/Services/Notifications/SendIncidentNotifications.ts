@@ -14,6 +14,7 @@ import {getLocalTime} from '../../../src/utils/date';
 import type DataRecord from '../../Interfaces/DataRecord';
 import type {IncidentNotificationMetadata} from '../../Interfaces/SiteIncidentNotifications';
 import {unsubscribeService} from '../AlertMethod/UnsubscribeService';
+import {labelTestMessage} from './testRun';
 
 const notificationWithRelationsInclude = {
   siteAlert: {
@@ -50,8 +51,11 @@ const STATUS_TRANSITIONS: ScheduledToSentTransition[] = [
 const SCHEDULED_STATUSES = STATUS_TRANSITIONS.map(transition => transition.from);
 
 export class SendIncidentNotifications {
-  static async run(req?: NextApiRequest): Promise<number> {
-    const instance = new SendIncidentNotifications();
+  /** `onlyIds` limits the run to these notifications (fire tests). */
+  constructor(private readonly onlyIds?: string[]) {}
+
+  static async run(req?: NextApiRequest, onlyIds?: string[]): Promise<number> {
+    const instance = new SendIncidentNotifications(onlyIds);
     return await instance.process(req);
   }
 
@@ -70,6 +74,7 @@ export class SendIncidentNotifications {
     while (continueProcessing) {
       const notifications = await prisma.notification.findMany({
         where: {
+          ...(this.onlyIds && {id: {in: this.onlyIds}}),
           isSkipped: false,
           isDelivered: false,
           notificationStatus: {
@@ -122,12 +127,16 @@ export class SendIncidentNotifications {
             const siteName = site.name || 'Unnamed Site';
             const incidentId = metadata.incidentId;
 
-            const {subject, message} = this.constructMessage(
-              metadata,
+            const {subject, message} = labelTestMessage(
               siteAlert,
-              siteName,
-              incidentId,
               alertMethod,
+              this.constructMessage(
+                metadata,
+                siteAlert,
+                siteName,
+                incidentId,
+                alertMethod,
+              ),
             );
 
             const url = `https://firealert.plant-for-the-planet.org/incident/${incidentId}`;
@@ -262,7 +271,7 @@ export class SendIncidentNotifications {
     return `${Math.round(durationMinutes / 60)} hours`;
   }
 
-  private constructMessage(
+  constructMessage(
     metadata: IncidentNotificationMetadata,
     alert: SiteAlert,
     siteName: string,

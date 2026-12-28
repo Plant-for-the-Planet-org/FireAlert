@@ -49,6 +49,7 @@ import {
   SmsIcon,
   TrashOutlineIcon,
   WarningIcon,
+  WhatsAppIcon,
 } from '../../assets/svgs';
 import {
   AlertMethodListItem,
@@ -877,31 +878,33 @@ const Settings = () => {
               />
             ))}
           </AlertMethodSection>
-          {/* whatsapp */}
-          {/* <AlertMethodSection
-            icon={<WhatsAppIcon />}
-            label="WhatsApp"
-            enabled={!!alertMethods?.enabled.whatsapp}
-            disabledInfoMethod="whatsapp"
-            onAdd={handleAddWhatsapp}
-            hasItems={formattedAlertPreferences?.whatsapp?.length > 0}>
-            {formattedAlertPreferences?.whatsapp?.map((item, i) => (
-              <AlertMethodListItem
-                key={`whatsapp_${item?.id ?? i}`}
-                destinationText={item?.destination ?? ''}
-                isVerified={!!item?.isVerified}
-                isEnabled={item?.isEnabled}
-                isToggleLoading={alertMethodLoaderArr.includes(item?.id)}
-                isDeleting={delAlertMethodArr.includes(item?.id)}
-                isLast={formattedAlertPreferences?.whatsapp?.length - 1 === i}
-                onToggle={val =>
-                  handleNotifySwitch({alertMethodId: item?.id}, val)
-                }
-                onVerify={_handleVerify(item)}
-                onDelete={() => handleRemoveAlertMethod(item?.id)}
-              />
-            ))}
-          </AlertMethodSection> */}
+          {/* whatsapp: only shown when the server has it on */}
+          {alertMethods?.enabled.whatsapp && (
+            <AlertMethodSection
+              icon={<WhatsAppIcon />}
+              label="WhatsApp"
+              enabled
+              disabledInfoMethod="whatsapp"
+              onAdd={handleAddWhatsapp}
+              hasItems={formattedAlertPreferences?.whatsapp?.length > 0}>
+              {formattedAlertPreferences?.whatsapp?.map((item, i) => (
+                <AlertMethodListItem
+                  key={`whatsapp_${item?.id ?? i}`}
+                  destinationText={item?.destination ?? ''}
+                  isVerified={!!item?.isVerified}
+                  isEnabled={item?.isEnabled}
+                  isToggleLoading={alertMethodLoaderArr.includes(item?.id)}
+                  isDeleting={delAlertMethodArr.includes(item?.id)}
+                  isLast={formattedAlertPreferences?.whatsapp?.length - 1 === i}
+                  onToggle={val =>
+                    handleNotifySwitch({alertMethodId: item?.id}, val)
+                  }
+                  onVerify={_handleVerify(item)}
+                  onDelete={() => handleRemoveAlertMethod(item?.id)}
+                />
+              ))}
+            </AlertMethodSection>
+          )}
           {/* sms */}
           <AlertMethodSection
             icon={<SmsIcon />}

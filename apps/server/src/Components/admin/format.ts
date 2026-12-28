@@ -19,3 +19,35 @@ export function formatAgo(dateIso: string | null, nowIso: string): string {
 export function formatCount(n: number): string {
   return new Intl.NumberFormat('en-US').format(n);
 }
+
+// Fixed UTC formats, so server and client render the same text.
+const dateTime = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+const shortDay = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  timeZone: 'UTC',
+});
+
+export const formatDateTime = (iso: string | null): string =>
+  iso ? `${dateTime.format(new Date(iso))} UTC` : 'never';
+
+export const formatDay = (day: string): string =>
+  shortDay.format(new Date(day));
+
+const CHANNELS: Record<string, string> = {
+  device: 'Push',
+  email: 'Email',
+  sms: 'SMS',
+  whatsapp: 'WhatsApp',
+  webhook: 'Webhook',
+};
+
+export const channelName = (method: string): string =>
+  CHANNELS[method] ?? method;

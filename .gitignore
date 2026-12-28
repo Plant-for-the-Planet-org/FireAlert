@@ -7,7 +7,8 @@ node_modules
 .turbo
 .idea
 .vercel
-.yarn
+.yarn/*
+!.yarn/patches
 
 # Local Claude Code dev-server config
 .claude/launch.json

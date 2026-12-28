@@ -1,9 +1,9 @@
 import {prisma} from '../../../server/db';
-import {logger} from '../../../server/logger';
+import {logger, escapeLogfmt} from '../../../server/logger';
 import {type NotificationParameters} from '../../../Interfaces/NotificationParameters';
 import type Notifier from '../Notifier';
 import {NOTIFICATION_METHOD} from '../methodConstants';
-import {env} from '../../../env.mjs';
+import {getWhatsAppProvider} from '../../WhatsApp';
 import {handleFailedNotification as genericFailedNotificationHandler} from '../handleFailedNotification';
 
 class WhatsAppNotifier implements Notifier {
@@ -49,69 +49,37 @@ class WhatsAppNotifier implements Notifier {
     destination: string,
     parameters: NotificationParameters,
   ): Promise<boolean> {
-    // Check if WhatsApp configuration is provided
-    if (!env.WHATSAPP_ENDPOINT_URL || !env.WHATSAPP_ENDPOINT_AUTH_TOKEN) {
-      logger('WhatsApp notifications are disabled because WHATSAPP_ENDPOINT_URL or WHATSAPP_ENDPOINT_AUTH_TOKEN is not configured', 'warn');
-      return false;
-    }
-
-
-    // construct the payload for Webhook
-    const payload = {
-      ...parameters,
-    };
-
-    const WHATSAPP_ENDPOINT_URL = `${env.WHATSAPP_ENDPOINT_URL}?whatsAppId=${destination}`;
-
-    // call WehHook to send the notification
-    const response = await fetch(WHATSAPP_ENDPOINT_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-token-api': env.WHATSAPP_ENDPOINT_AUTH_TOKEN,
-      },
-      body: JSON.stringify(payload),
-    });
-
-    if (!response.ok) {
+    const provider = getWhatsAppProvider();
+    if (!provider.isConfigured()) {
       logger(
-        `Failed to send webhook notification. Error: ${response.statusText}  for ${parameters.id}.`,
-        'error',
+        `WhatsApp notifications are disabled: provider "${provider.name}" is not configured`,
+        'warn',
       );
-      // Specific status code handling
-      if (response.status === 404) {
-        // Webhook URL Not Found - Token not found
-        await this.deleteNotificationDisableAndUnverifyWhatsApp(
-          destination,
-          parameters.id as string,
-        );
-      } else if (response.status === 401) {
-        // Unauthorized
-        await this.deleteNotificationDisableAndUnverifyWhatsApp(
-          destination,
-          parameters.id as string,
-        );
-      } else if (response.status === 403) {
-        // Forbidden
-        await this.deleteNotificationDisableAndUnverifyWhatsApp(
-          destination,
-          parameters.id as string,
-        );
-      } else {
-        logger(
-          `Failed to send webhook notification. Something went wrong. Try again in next run.`,
-          'error',
-        );
-      }
-
-      // await this.handleFailedNotification({
-      //   destination: destination,
-      //   method: NOTIFICATION_METHOD.WHATSAPP,
-      // });
-
       return false;
     }
-    return true;
+
+    const result = await provider.send(destination, parameters);
+    if (result.ok) return true;
+
+    const id = parameters.id;
+    logger(
+      `Failed to send WhatsApp message. provider=${provider.name} reason=${
+        result.reason
+      } notification=${id ?? 'none'} detail="${escapeLogfmt(result.detail)}"`,
+      'error',
+    );
+
+    // Verification codes have no notification id. There the user sees the
+    // error in the app, and the alert method is not verified yet.
+    if (id && result.reason === 'recipient_revoked') {
+      await this.deleteNotificationDisableAndUnverifyWhatsApp(destination, id);
+    } else if (id && result.reason === 'recipient_unreachable') {
+      await this.handleFailedNotification({
+        destination,
+        method: NOTIFICATION_METHOD.WHATSAPP,
+      });
+    }
+    return false;
   }
 
   handleFailedNotification = genericFailedNotificationHandler;

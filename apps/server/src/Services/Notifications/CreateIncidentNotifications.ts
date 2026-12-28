@@ -14,6 +14,7 @@ import {isSiteIncidentMethod} from './NotificationRoutingConfig';
 import {
   IncidentNotificationEligibilityService,
 } from './IncidentNotificationEligibilityService';
+import {type TestCreateScope} from './testRun';
 
 type AlertMethodInfo = {
   method: string;
@@ -23,39 +24,45 @@ type AlertMethodInfo = {
 };
 
 // Soft-deleted alert methods are excluded so they never get notifications.
-const incidentNotificationInclude = {
-  parentIncidents: {
-    select: {
-      id: true,
-    },
-  },
-  _count: {
-    select: {
-      siteAlerts: true,
-    },
-  },
-  site: {
-    include: {
-      user: {
-        include: {
-          alertMethods: {where: {deletedAt: null}},
-        },
+const incidentNotificationInclude = (userIds?: string[]) => {
+  const methodWhere = {
+    deletedAt: null,
+    ...(userIds && {userId: {in: userIds}}),
+  };
+  return {
+    parentIncidents: {
+      select: {
+        id: true,
       },
-      siteRelations: {
-        include: {
-          user: {
-            include: {
-              alertMethods: {where: {deletedAt: null}},
+    },
+    _count: {
+      select: {
+        siteAlerts: true,
+      },
+    },
+    site: {
+      include: {
+        user: {
+          include: {
+            alertMethods: {where: methodWhere},
+          },
+        },
+        siteRelations: {
+          include: {
+            user: {
+              include: {
+                alertMethods: {where: methodWhere},
+              },
             },
           },
         },
       },
     },
-  },
-} satisfies Prisma.SiteIncidentInclude;
+  } satisfies Prisma.SiteIncidentInclude;
+};
 
 type IncidentWithNotificationRelations = Prisma.SiteIncidentGetPayload<{
-  include: typeof incidentNotificationInclude;
+  include: ReturnType<typeof incidentNotificationInclude>;
 }>;
 
 type QueueBuildResult = {
@@ -72,8 +79,12 @@ export class CreateIncidentNotifications {
     prisma,
   );
 
-  static async run(): Promise<IncidentNotificationCreationStats> {
-    const instance = new CreateIncidentNotifications();
+  constructor(private readonly scope?: TestCreateScope) {}
+
+  static async run(
+    scope?: TestCreateScope,
+  ): Promise<IncidentNotificationCreationStats> {
+    const instance = new CreateIncidentNotifications(scope);
     return await instance.process();
   }
 
@@ -136,12 +147,13 @@ export class CreateIncidentNotifications {
 
     return await prisma.siteIncident.findMany({
       where: {
+        ...(this.scope && {id: {in: this.scope.ids}}),
         isProcessed: false,
         updatedAt: {
           gte: SIX_HOURS_AGO,
         },
       },
-      include: incidentNotificationInclude,
+      include: incidentNotificationInclude(this.scope?.userIds),
       take: batchSize,
     });
   }
